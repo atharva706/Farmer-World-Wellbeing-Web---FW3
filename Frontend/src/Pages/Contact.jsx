@@ -1,112 +1,115 @@
 import React from "react";
+import {
+  BuildingOffice2Icon,
+  BanknotesIcon,
+  ClipboardDocumentCheckIcon,
+  BeakerIcon,
+  CurrencyRupeeIcon,
+  ArrowTopRightOnSquareIcon,
+  ShieldCheckIcon,
+} from "@heroicons/react/24/outline";
 import Layout from "./Layout";
-import { useTheme } from "../context/ThemeContext";
 
 const CONTACTS = [
   {
-    emoji: "🌾",
+    Icon: BuildingOffice2Icon,
+    badge: "Central Portal",
     name: "Ministry of Agriculture & Farmers Welfare",
     website: "https://agricoop.nic.in/",
-    desc: "Central government portal for agricultural policies and farmer welfare schemes.",
+    domain: "agricoop.nic.in",
+    desc: "Central government portal for national agricultural policies, advisories, and farmer welfare initiatives.",
   },
   {
-    emoji: "🏦",
+    Icon: BanknotesIcon,
+    badge: "Rural Finance",
     name: "NABARD",
     website: "https://www.nabard.org/",
-    desc: "National Bank for Agriculture and Rural Development — financing rural India.",
+    domain: "nabard.org",
+    desc: "National Bank for Agriculture and Rural Development — institutional credit and rural infrastructure support.",
   },
   {
-    emoji: "📋",
+    Icon: ClipboardDocumentCheckIcon,
+    badge: "State Portal",
     name: "State Agriculture Department",
     website: "https://www.mahaagri.gov.in/",
-    desc: "Maharashtra state agriculture department for local scheme registration.",
+    domain: "mahaagri.gov.in",
+    desc: "Maharashtra state agriculture department portal for regional scheme registration and subsidies.",
   },
   {
-    emoji: "🔬",
+    Icon: BeakerIcon,
+    badge: "Research & Training",
     name: "Krishi Vigyan Kendra (KVK)",
     website: "https://www.kvk.icar.gov.in/",
-    desc: "Farm science centres offering training, seed distribution, and soil testing.",
+    domain: "kvk.icar.gov.in",
+    desc: "District farm science centres offering hands-on training, seed distribution, and soil diagnostics.",
   },
   {
-    emoji: "💰",
+    Icon: CurrencyRupeeIcon,
+    badge: "Direct Benefit",
     name: "PM-Kisan Scheme Portal",
     website: "https://www.pmkisan.gov.in/",
-    desc: "Check eligibility and receive ₹6,000/year direct income support.",
+    domain: "pmkisan.gov.in",
+    desc: "Verify beneficiary status and track ₹6,000/year direct income support installments.",
   },
 ];
 
 const Contact = () => {
-  const { isDark } = useTheme();
-
   return (
     <Layout>
-      <div className={`flex flex-col min-h-screen transition-colors duration-300 ${
-        isDark ? "bg-gradient-to-b from-slate-900 via-slate-800 to-gray-900" : "bg-logo-blur"
-      }`}>
+      {/* Hero */}
+      <section className="bg-white border-b border-slate-200/80 py-14">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-4 bg-blue-50 text-blue-800 border border-blue-200">
+            <ShieldCheckIcon className="w-4 h-4 text-blue-700" />
+            Verified Government Resources
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2942] mb-3">
+            Official Agricultural Portals
+          </h1>
+          <p className="text-base text-slate-600">
+            Direct links to verified central and state portals for financial aid, crop advisories, and scheme registration.
+          </p>
+        </div>
+      </section>
 
-        {/* ── Hero ── */}
-        <section className={`relative overflow-hidden py-14 md:py-18 text-center transition-colors duration-300 ${
-          isDark ? "bg-slate-800/60" : ""
-        }`}>
-          {!isDark && (
-            <div className="pointer-events-none absolute top-0 left-0 w-64 h-64 rounded-full bg-green-300/20 blur-3xl" />
-          )}
-          <div className="relative max-w-2xl mx-auto px-6">
-            <span className={`inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 ${
-              isDark ? "bg-blue-900/40 text-blue-300 border border-blue-700/50" : "bg-green-100 text-green-700 border border-green-300"
-            }`}>
-              Government Resources
-            </span>
-            <h1 className={`text-4xl md:text-5xl font-extrabold tracking-tight mb-4 ${
-              isDark ? "text-blue-300" : "text-gray-900"
-            }`}>
-              Important Contacts
-            </h1>
-            <p className={`text-base md:text-lg ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              Official government portals for financial support, crop guidance, and scheme registration.
-            </p>
-          </div>
-        </section>
-
-        {/* ── Cards ── */}
-        <main className="max-w-5xl mx-auto w-full px-5 py-12 flex-1">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {CONTACTS.map((contact, index) => (
+      {/* Resource Directory Grid */}
+      <section className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-12">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {CONTACTS.map((contact) => {
+            const ContactIcon = contact.Icon;
+            return (
               <a
-                key={index}
+                key={contact.name}
                 href={contact.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex flex-col gap-3 p-6 rounded-2xl border-2 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 no-underline ${
-                  isDark
-                    ? "bg-slate-700 border-slate-600 hover:border-blue-500 text-slate-100"
-                    : "bg-white border-green-100 hover:border-green-400 text-gray-900"
-                }`}
+                className="group flex flex-col p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all duration-200 hover:-translate-y-0.5"
               >
-                <div className={`text-3xl w-12 h-12 flex items-center justify-center rounded-xl ${
-                  isDark ? "bg-slate-600" : "bg-green-50"
-                }`}>
-                  {contact.emoji}
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200/80 text-blue-700 flex items-center justify-center flex-shrink-0">
+                    <ContactIcon className="w-6 h-6" />
+                  </div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                    {contact.badge}
+                  </span>
                 </div>
-                <div>
-                  <h3 className={`font-bold text-base mb-1 group-hover:${isDark ? "text-blue-300" : "text-green-700"} transition-colors duration-200`}>
-                    {contact.name}
-                  </h3>
-                  <p className={`text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-                    {contact.desc}
-                  </p>
-                </div>
-                <div className={`mt-auto text-xs font-semibold truncate ${
-                  isDark ? "text-blue-400" : "text-green-600"
-                }`}>
-                  {contact.website}
+
+                <h3 className="font-bold text-base text-[#0F2942] group-hover:text-blue-700 transition-colors mb-2">
+                  {contact.name}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+                  {contact.desc}
+                </p>
+
+                <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-700">
+                  <span className="truncate">{contact.domain}</span>
+                  <ArrowTopRightOnSquareIcon className="w-4 h-4 flex-shrink-0 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </a>
-            ))}
-          </div>
-        </main>
-
-      </div>
+            );
+          })}
+        </div>
+      </section>
     </Layout>
   );
 };

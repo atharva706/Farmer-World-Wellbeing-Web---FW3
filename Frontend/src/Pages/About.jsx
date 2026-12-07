@@ -1,118 +1,154 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import {
+  BeakerIcon,
+  BuildingLibraryIcon,
+  ChartBarSquareIcon,
+  ScaleIcon,
+  ComputerDesktopIcon,
+  ShieldExclamationIcon,
+  CheckBadgeIcon,
+  ArrowRightIcon,
+} from "@heroicons/react/24/outline";
 import Layout from "./Layout";
-import { useTheme } from "../context/ThemeContext";
 
 const PILLARS = [
-  { emoji: "🌱", title: "Soil Health", desc: "Book testing appointments, get crop recommendations and rotation plans." },
-  { emoji: "🏛️", title: "Gov Schemes", desc: "Village-specific schemes so no farmer misses financial assistance." },
-  { emoji: "📊", title: "Fair Pricing", desc: "Market Committee ensures Hamibhav — fair profit for every farmer." },
-  { emoji: "🐄", title: "Livestock Trade", desc: "Deal Committee facilitates transparent cattle and poultry exchange." },
-  { emoji: "💻", title: "Digital Literacy", desc: "Village youth teams onboard farmers and relay real-world feedback." },
-  { emoji: "🚨", title: "Emergency Relief", desc: "Instant financial data sharing with authorities during disasters." },
+  {
+    Icon: BeakerIcon,
+    style: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    title: "Soil Health",
+    desc: "Book field testing appointments and receive science-backed crop recommendations and rotation plans.",
+  },
+  {
+    Icon: BuildingLibraryIcon,
+    style: "bg-blue-50 text-blue-700 border-blue-200",
+    title: "Government Schemes",
+    desc: "Access village-specific central and state welfare programs so no eligible farmer misses financial support.",
+  },
+  {
+    Icon: ChartBarSquareIcon,
+    style: "bg-amber-50 text-amber-700 border-amber-200",
+    title: "Fair Pricing (Hamibhav)",
+    desc: "Elected Village Market Committees uphold transparent pricing and protect farmer profit margins.",
+  },
+  {
+    Icon: ScaleIcon,
+    style: "bg-teal-50 text-teal-700 border-teal-200",
+    title: "Livestock Trade",
+    desc: "Deal Committees oversee health-certified, mediated cattle, goat, and poultry exchanges.",
+  },
+  {
+    Icon: ComputerDesktopIcon,
+    style: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    title: "Digital Literacy",
+    desc: "Local village youth volunteers guide onboarding and relay real-world usability feedback.",
+  },
+  {
+    Icon: ShieldExclamationIcon,
+    style: "bg-rose-50 text-rose-700 border-rose-200",
+    title: "Emergency Relief",
+    desc: "Rapid disaster reporting shares verified farmer records with local authorities for swift relief.",
+  },
 ];
 
 const About = () => {
-  const { isDark } = useTheme();
-
   return (
     <Layout>
-      <div className={`flex min-h-screen flex-col transition-colors duration-300 ${
-        isDark ? "bg-gradient-to-b from-slate-900 via-slate-800 to-gray-900" : "bg-logo-blur"
-      }`}>
+      {/* Hero */}
+      <section className="bg-white border-b border-slate-200/80 py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-5 bg-blue-50 text-blue-800 border border-blue-200">
+            <CheckBadgeIcon className="w-4 h-4 text-blue-700" />
+            About FW3
+          </span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0F2942] mb-5">
+            Farmer World Wellbeing Web
+          </h1>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            FW3 is a village-level digital governance and agricultural portal designed to empower rural Indian farmers through reliable services, transparent committees, and direct administrative connectivity.
+          </p>
+        </div>
+      </section>
 
-        {/* ── Hero ── */}
-        <section className={`relative overflow-hidden py-16 md:py-20 text-center transition-colors duration-300 ${
-          isDark ? "bg-slate-800/60" : ""
-        }`}>
-          {!isDark && (
-            <div className="pointer-events-none absolute -top-16 right-0 w-72 h-72 rounded-full bg-green-300/25 blur-3xl" />
-          )}
-          <div className="relative max-w-3xl mx-auto px-6">
-            <span className={`inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 ${
-              isDark ? "bg-blue-900/40 text-blue-300 border border-blue-700/50" : "bg-green-100 text-green-700 border border-green-300"
-            }`}>
-              About FW3
-            </span>
-            <h1 className={`text-4xl md:text-5xl font-extrabold tracking-tight mb-5 ${
-              isDark ? "text-blue-300" : "text-gray-900"
-            }`}>
-              Farmer World Wellbeing Web
-            </h1>
-            <p className={`text-lg md:text-xl leading-relaxed ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              FW3 is a transformative digital initiative designed to empower rural Indian farmers
-              by integrating soil testing, government assistance, fair market access, livestock
-              trade, and digital literacy into one seamless platform.
+      {/* Six Pillars */}
+      <section className="py-14 border-b border-slate-200/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="mb-8">
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-700 mb-1.5">
+              Architecture
             </p>
-          </div>
-        </section>
-
-        {/* ── Pillars grid ── */}
-        <section className={`py-12 border-y ${isDark ? "border-slate-700" : "border-green-100"}`}>
-          <div className="max-w-5xl mx-auto px-6">
-            <h2 className={`text-2xl font-extrabold mb-5 ${isDark ? "text-slate-100" : "text-gray-900"}`}>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">
               Six Pillars of FW3
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-              {PILLARS.map(({ emoji, title, desc }) => (
-                <div key={title} className={`rounded-xl p-5 border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${
-                  isDark
-                    ? "bg-slate-700/80 border-slate-600 text-slate-200"
-                    : "bg-white border-green-100 shadow-sm text-gray-700"
-                }`}>
-                  <div className="text-2xl mb-2">{emoji}</div>
-                  <h3 className={`font-bold text-base mb-1 ${isDark ? "text-slate-100" : "text-gray-900"}`}>{title}</h3>
-                  <p className="text-sm leading-relaxed">{desc}</p>
-                </div>
-              ))}
-            </div>
           </div>
-        </section>
 
-        {/* ── Long-form content ── */}
-        <main className="max-w-4xl mx-auto w-full px-6 py-12">
-          <div className={`rounded-2xl p-8 md:p-10 shadow-sm leading-relaxed text-base md:text-lg transition-colors duration-300 ${
-            isDark
-              ? "bg-slate-700/70 text-slate-200 border border-slate-600"
-              : "bg-white/90 text-gray-700 border border-green-100 shadow-md"
-          }`}>
-            <h2 className={`text-2xl font-extrabold mb-5 ${isDark ? "text-slate-100" : "text-gray-900"}`}>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {PILLARS.map((pillar) => {
+              const PillarIcon = pillar.Icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="rounded-2xl bg-white p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow duration-200"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${pillar.style}`}
+                  >
+                    <PillarIcon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-base text-[#0F2942] mb-1.5">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed Mission */}
+      <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-14">
+        <div className="rounded-2xl bg-white p-7 sm:p-10 border border-slate-200/90 shadow-sm space-y-5 text-slate-700 leading-relaxed text-base">
+          <div className="border-b border-slate-100 pb-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-700 mb-1">
+              How It Works
+            </p>
+            <h2 className="text-2xl font-extrabold text-[#0F2942]">
               Our Mission in Detail
             </h2>
-            <p className="mb-5">
-              The platform enables farmers to book appointments for soil testing,
-              where officers analyze soil health, recommend suitable crops, and
-              suggest crop rotation practices for long-term sustainability. During
-              times of crisis such as floods, earthquakes, or tsunamis, FW3 plays a
-              critical role by instantly sharing farmers' financial details with the
-              State Government, Tehsildar, Talathi, and Police Patil, ensuring that
-              relief measures are processed swiftly. It also serves as a hub for
-              village-specific government schemes, ensuring farmers do not miss out
-              on opportunities for assistance.
-            </p>
-            <p className="mb-5">
-              A unique feature of FW3 is the Village Market Committee, a decentralized
-              body made up entirely of local village members, elected directly through
-              the platform. Supported by Panchayat funding, the committee's goal is to
-              guarantee <span className={`font-semibold ${isDark ? "text-blue-300" : "text-green-700"}`}>"Hamibhav"</span> (fair
-              profit pricing) for farmers' produce, addressing one of the biggest
-              challenges faced by Indian farmers — profit deficit. Complementing this,
-              a Deal Committee also functions under the market system, focusing on
-              livestock exchanges, facilitating the buying and selling of cattle, goats,
-              chickens, and other livestock, thereby strengthening rural economies.
-            </p>
-            <p>
-              To ensure smooth adoption of this system, FW3 also establishes a
-              temporary Local Tech Support Team. Comprised of village youth selected
-              through a general process, this team is responsible for teaching
-              villagers the initial usage of the platform and relaying critical
-              feedback to the central tech team. Once the villagers become comfortable
-              with FW3, the tech team's role will naturally phase out, leaving behind a
-              digitally empowered rural community.
-            </p>
           </div>
-        </main>
 
-      </div>
+          <p>
+            The platform enables farmers to book appointments for soil testing, where certified officers analyze soil health, recommend suitable crops, and suggest crop rotation practices for long-term sustainability. During times of crisis such as floods, earthquakes, or cyclones, FW3 plays a critical role by promptly sharing farmers&apos; verified details with the State Government, Tehsildar, Talathi, and Police Patil, ensuring that relief measures are processed swiftly.
+          </p>
+          <p>
+            A defining pillar of FW3 is the Village Market Committee — a decentralized body made up of local village members elected directly through the platform. Supported by Panchayat funding, the committee works to guarantee{" "}
+            <span className="font-semibold text-[#0F2942]">
+              &ldquo;Hamibhav&rdquo; (fair profit pricing)
+            </span>{" "}
+            for agricultural produce. Complementing this, a Deal Committee operates within the market system to oversee transparent livestock exchanges including cattle, goats, and poultry.
+          </p>
+          <p>
+            To ensure smooth community adoption, FW3 establishes a temporary Local Tech Support Team composed of selected village youth. This team helps villagers navigate the platform and relays practical feedback to the central engineering team. Once community proficiency is achieved, the support team phases out, leaving behind a self-reliant, digitally empowered village.
+          </p>
+
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+            <Link
+              to="/soil-testing"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition-colors"
+            >
+              Book Soil Test
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold hover:bg-slate-200 transition-colors"
+            >
+              Official Portals
+            </Link>
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 };

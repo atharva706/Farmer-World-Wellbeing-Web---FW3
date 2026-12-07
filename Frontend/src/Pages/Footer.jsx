@@ -1,123 +1,135 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
-import logo from '../assets/Images/logo.png';
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  ShieldCheckIcon,
+  PhoneIcon,
+} from "@heroicons/react/24/outline";
+import logo from "../assets/Images/logo.png";
 
 const QUICK_LINKS = [
-    { label: 'Home',              to: '/' },
-    { label: 'About FW3',         to: '/about' },
-    { label: 'Contact',           to: '/contact' },
+  { label: "Home", to: "/" },
+  { label: "About FW3", to: "/about" },
+  { label: "Government Resources", to: "/contact" },
+  { label: "Assistance Dashboard", to: "/assistance-dashboard" },
 ];
 
 const SERVICE_LINKS = [
-    { label: '🌱 Soil Testing',       to: '/soil-testing' },
-    { label: '🏛️ Gov Assistance',     to: '/gov-assistance' },
-    { label: '📊 Market Committee',   to: '/market-commitee' },
-    { label: '🐄 Deal Committee',     to: '/deal-commitee' },
-    { label: '💻 Tech Support',       to: '/tech-support' },
+  { label: "Soil Testing", to: "/soil-testing" },
+  { label: "Government Assistance", to: "/gov-assistance" },
+  { label: "Market Committee", to: "/market-commitee" },
+  { label: "Deal Committee", to: "/deal-commitee" },
+  { label: "Tech Support", to: "/tech-support" },
+];
+
+const HELPLINES = [
+  { label: "National Disaster", number: "1078" },
+  { label: "Flood Helpline", number: "1800-180-5766" },
+  { label: "Police Control", number: "100" },
+  { label: "Medical Ambulance", number: "108" },
 ];
 
 function Footer() {
-    const { isDark } = useTheme();
+  return (
+    <footer className="bg-[#0B1F3A] text-slate-300 border-t border-slate-800">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+          {/* Brand Column */}
+          <div>
+            <Link to="/" className="flex items-center gap-2.5 mb-4 group">
+              <img
+                src={logo}
+                alt="FW3"
+                className="h-9 w-9 rounded-full object-cover ring-1 ring-white/20"
+              />
+              <div>
+                <span className="font-extrabold text-base text-white tracking-tight block leading-none">
+                  FW3
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  Farmer World Wellbeing Web
+                </span>
+              </div>
+            </Link>
+            <p className="text-sm text-slate-400 leading-relaxed mb-4">
+              A trusted rural civic-agricultural portal connecting farmers with soil diagnostics, verified government relief, and fair village markets.
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full font-medium bg-slate-800/90 text-emerald-300 border border-slate-700">
+              <ShieldCheckIcon className="w-4 h-4 text-emerald-400" />
+              Serving Rural India
+            </span>
+          </div>
 
-    return (
-        <footer className={`transition-colors duration-300 ${
-            isDark
-                ? 'bg-slate-900 border-t border-slate-800'
-                : 'bg-green-900 border-t border-green-800'
-        }`}>
-            {/* Top gradient bridge — connects footer to page body */}
-            <div className={`h-px ${
-                isDark
-                    ? 'bg-gradient-to-r from-transparent via-slate-700 to-transparent'
-                    : 'bg-gradient-to-r from-transparent via-green-700 to-transparent'
-            }`} />
+          {/* Navigation */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
+              Platform
+            </h4>
+            <ul className="space-y-2.5">
+              {QUICK_LINKS.map(({ label, to }) => (
+                <li key={label}>
+                  <Link
+                    to={to}
+                    className="text-sm text-slate-300 hover:text-white transition-colors duration-150"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="max-w-6xl mx-auto px-6 pt-12 pb-8">
-                {/* ── 4-column grid ── */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+          {/* Services */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
+              Core Services
+            </h4>
+            <ul className="space-y-2.5">
+              {SERVICE_LINKS.map(({ label, to }) => (
+                <li key={label}>
+                  <Link
+                    to={to}
+                    className="text-sm text-slate-300 hover:text-white transition-colors duration-150"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                    {/* Brand column */}
-                    <div className="col-span-2 md:col-span-1">
-                        <Link to="/" className="flex items-center gap-2 mb-4 group">
-                            <img src={logo} alt="FW3" className="h-8 w-8 rounded-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-200" />
-                            <span className={`font-extrabold text-base ${isDark ? 'text-slate-100' : 'text-white'}`}>FW3</span>
-                        </Link>
-                        <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-500' : 'text-green-300'}`}>
-                            Empowering rural farmers across India with soil testing, government schemes, fair market access, and digital literacy.
-                        </p>
-                        {/* Social / badge area */}
-                        <span className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full font-medium ${
-                            isDark ? 'bg-slate-800 text-slate-400 border border-slate-700' : 'bg-green-800/60 text-green-300 border border-green-700'
-                        }`}>
-                            🇮🇳 Made for Bharat's Farmers
-                        </span>
-                    </div>
+          {/* Emergency Helplines */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
+              24/7 Emergency Helplines
+            </h4>
+            <ul className="space-y-2.5 text-sm">
+              {HELPLINES.map(({ label, number }) => (
+                <li key={label} className="flex items-center justify-between gap-2">
+                  <span className="text-slate-400 flex items-center gap-1.5">
+                    <PhoneIcon className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" />
+                    {label}
+                  </span>
+                  <span className="font-bold text-white tabular-nums">
+                    {number}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
-                    {/* Navigation */}
-                    <div>
-                        <h4 className={`text-xs font-bold uppercase tracking-widest mb-4 ${isDark ? 'text-slate-500' : 'text-green-500'}`}>
-                            Navigation
-                        </h4>
-                        <ul className="space-y-2.5">
-                            {QUICK_LINKS.map(({ label, to }) => (
-                                <li key={label}>
-                                    <Link to={to} className={`text-sm transition-colors duration-150 ${
-                                        isDark ? 'text-slate-400 hover:text-slate-100' : 'text-green-300 hover:text-white'
-                                    }`}>
-                                        {label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Services */}
-                    <div>
-                        <h4 className={`text-xs font-bold uppercase tracking-widest mb-4 ${isDark ? 'text-slate-500' : 'text-green-500'}`}>
-                            Services
-                        </h4>
-                        <ul className="space-y-2.5">
-                            {SERVICE_LINKS.map(({ label, to }) => (
-                                <li key={label}>
-                                    <Link to={to} className={`text-sm transition-colors duration-150 ${
-                                        isDark ? 'text-slate-400 hover:text-slate-100' : 'text-green-300 hover:text-white'
-                                    }`}>
-                                        {label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Contact / helpline */}
-                    <div>
-                        <h4 className={`text-xs font-bold uppercase tracking-widest mb-4 ${isDark ? 'text-slate-500' : 'text-green-500'}`}>
-                            Emergency
-                        </h4>
-                        <ul className={`space-y-2.5 text-sm ${isDark ? 'text-slate-400' : 'text-green-300'}`}>
-                            <li>🆘 Disaster: <span className={`font-bold ${isDark ? 'text-slate-200' : 'text-white'}`}>1078</span></li>
-                            <li>🌊 Flood: <span className={`font-bold ${isDark ? 'text-slate-200' : 'text-white'}`}>1800-180-5766</span></li>
-                            <li>👮 Police: <span className={`font-bold ${isDark ? 'text-slate-200' : 'text-white'}`}>100</span></li>
-                            <li>🏥 Ambulance: <span className={`font-bold ${isDark ? 'text-slate-200' : 'text-white'}`}>108</span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                {/* ── Bottom bar ── */}
-                <div className={`flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t text-xs ${
-                    isDark
-                        ? 'border-slate-800 text-slate-600'
-                        : 'border-green-800 text-green-500'
-                }`}>
-                    <p>&copy; {new Date().getFullYear()} Farmer World Wellbeing Web (FW3). All rights reserved.</p>
-                    <p className={isDark ? 'text-slate-700' : 'text-green-700'}>
-                        Designed for rural India · Powered by FW3 Tech Team
-                    </p>
-                </div>
-            </div>
-        </footer>
-    );
+        {/* Bottom Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-slate-800 text-xs text-slate-400">
+          <p>
+            &copy; {new Date().getFullYear()} Farmer World Wellbeing Web (FW3). All rights reserved.
+          </p>
+          <p className="text-slate-500">
+            Shendurjane Village Digital Initiative · Transparent &amp; Farmer-First
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

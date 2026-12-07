@@ -1,11 +1,7 @@
-// App.jsx (Authentication Logic REMOVED)
-import React from "react";
-// Import Routes and Route from react-router-dom
-import { Routes, Route, Navigate } from "react-router-dom"; 
+import React, { useEffect } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
-// Import all functional components
 import Home from "./Components/Home";
-import { ThemeProvider } from "./context/ThemeContext";
 import About from "./Pages/About";
 import Contact from "./Pages/Contact";
 import SoilTesting from "./Components/SoilTesting";
@@ -15,35 +11,52 @@ import MarketCommitee from "./Components/MarketCommitee";
 import DealCommitee from "./Components/DealCommitee";
 import TechSupport from "./Components/TechSupport";
 
-// Removed: Signup, VerifyOTP, Login, and the custom Route component logic
+import Signup from "./Pages/Signup";
+import ProtectedRoute from "./Components/ProtectedRoute"
+
+function ScrollToTop() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
+    return null;
+}
 
 const App = () => {
-  return (
-    <ThemeProvider>
-      <Routes>
-        
-        {/* 🟢 Public Routes (All routes are now public) */}
-        {/* The structure changes from <Route element={<Route element={Home} />} /> 
-            to the standard <Route path="/" element={<Home />} /> */}
+    return (
+        <>
+            <ScrollToTop />
 
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/soil-testing" element={<SoilTesting />} />
-        <Route path="/gov-assistance" element={<GovAssistance />} />
-        <Route
-          path="/assistance-dashboard"
-          element={<FarmerAssistanceDashboard />}
-        />
-        <Route path="/market-commitee" element={<MarketCommitee />} />
-        <Route path="/deal-commitee" element={<DealCommitee />} />
-        <Route path="/tech-support" element={<TechSupport />} />
+            <Routes>
 
-        {/* 🧭 Catch-All — Redirect unknown paths to Home */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </ThemeProvider>
-  );
+                {/* Public Route */}
+                <Route path="/signup" element={<Signup />} />
+
+                {/* Protected Routes */}
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/soil-testing" element={<SoilTesting />} />
+                    <Route path="/gov-assistance" element={<GovAssistance />} />
+
+                    <Route
+                        path="/assistance-dashboard"
+                        element={<FarmerAssistanceDashboard />}
+                    />
+
+                    <Route path="/market-commitee" element={<MarketCommitee />} />
+                    <Route path="/deal-commitee" element={<DealCommitee />} />
+                    <Route path="/tech-support" element={<TechSupport />} />
+                </Route>
+
+                <Route path="*" element={<Navigate to="/" replace />} />
+
+            </Routes>
+        </>
+    );
 };
 
 export default App;

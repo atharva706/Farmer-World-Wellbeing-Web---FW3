@@ -2,10 +2,14 @@
 import 'dotenv/config'; // ✅ Must be first — loads .env before any other imports
 import express from 'express';
 import cors from 'cors';
+import connectDB from './config/db.js';
+
+connectDB();
 
 // Import Route Files (✅ ES Modules)
-import committeeRoutes from './routes/committeeRoutes.js';
-import serviceRoutes from './routes/serviceRoutes.js';
+//import committeeRoutes from './routes/committeeRoutes.js';
+//import serviceRoutes from './routes/serviceRoutes.js';
+import authRoute from './routes/authRoutes.js'
 
 const app = express();
 const PORT = process.env.PORT || 3002;
@@ -13,14 +17,18 @@ const PORT = process.env.PORT || 3002;
 // ==============================
 // MIDDLEWARE
 // ==============================
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 app.use(express.json());
 
 // ==============================
 // ROUTE MOUNTING
 // ==============================
-app.use('/api', committeeRoutes);
-app.use('/api', serviceRoutes);
+//app.use('/api', committeeRoutes);
+//app.use('/api', serviceRoutes);
+app.use('/api/auth' , authRoute)
 
 // Health Check / Default Route
 app.get('/', (req, res) => {

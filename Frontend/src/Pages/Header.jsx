@@ -1,162 +1,233 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
-import logo from '../assets/Images/logo.png';
+import React, { useState, useRef, useEffect } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import {
+  ChevronDownIcon,
+  Bars3Icon,
+  XMarkIcon,
+  ShieldCheckIcon,
+  BuildingLibraryIcon,
+} from "@heroicons/react/24/outline";
+import logo from "../assets/Images/logo.png";
 
-function ThemeToggle() {
-    const { isDark, toggleTheme } = useTheme();
-    return (
-        <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className={`w-8 h-8 flex items-center justify-center rounded-full text-sm shadow-sm transition-all duration-300 ${
-                isDark
-                    ? 'bg-slate-700/80 hover:bg-slate-600 text-yellow-300 border border-slate-600'
-                    : 'bg-white/25 hover:bg-white/40 text-white border border-white/40'
-            }`}
-        >
-            {isDark ? '☀️' : '🌙'}
-        </button>
-    );
-}
+const SERVICE_LINKS = [
+  { label: "Soil Testing", desc: "Book certified field analysis", to: "/soil-testing" },
+  { label: "Gov Assistance", desc: "Emergency disaster protocols", to: "/gov-assistance" },
+  { label: "Assistance Dashboard", desc: "Schemes & financial claims", to: "/assistance-dashboard" },
+  { label: "Market Committee", desc: "Elections & fair pricing", to: "/market-commitee" },
+  { label: "Deal Committee", desc: "Transparent livestock trade", to: "/deal-commitee" },
+  { label: "Tech Support", desc: "Village youth helpdesk", to: "/tech-support" },
+];
+
+const NAV_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
 
 function Header() {
-    const { isDark } = useTheme();
-    const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const location = useLocation();
 
-    const navItems = [
-        { label: 'Home',    to: '/' },
-        { label: 'About',   to: '/about' },
-        { label: 'Contact', to: '/contact' },
-    ];
+  const isServiceActive = SERVICE_LINKS.some((s) => location.pathname === s.to);
 
-    return (
-        <>
-            <header className={`sticky top-0 z-50 transition-colors duration-300 ${
-                isDark
-                    ? 'bg-slate-900/98 border-b border-slate-800 shadow-[0_1px_0_0_rgba(255,255,255,0.04),0_4px_24px_rgba(0,0,0,0.5)]'
-                    : 'bg-gradient-to-r from-green-800 via-green-700 to-emerald-600 shadow-[0_2px_16px_rgba(0,80,40,0.35)]'
-            }`}>
-                <div className="max-w-6xl mx-auto flex items-center justify-between h-[60px] px-5 md:px-8">
+  useEffect(() => {
+    setMobileOpen(false);
+    setServicesOpen(false);
+  }, [location.pathname]);
 
-                    {/* ── Brand ── */}
-                    <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group">
-                        <div className={`relative flex-shrink-0 rounded-full p-0.5 transition-all duration-300 ${
-                            isDark ? 'bg-blue-500/20 group-hover:bg-blue-500/40' : 'bg-white/20 group-hover:bg-white/30'
-                        }`}>
-                            <img
-                                src={logo}
-                                alt="FW3"
-                                className="h-9 w-9 rounded-full object-cover block"
-                            />
-                        </div>
-                        <div className="leading-none">
-                            <div className="flex items-baseline gap-1.5">
-                                <span className={`text-base font-extrabold tracking-tight ${isDark ? 'text-blue-300' : 'text-yellow-300'}`}>
-                                    FW3
-                                </span>
-                                <span className={`hidden sm:inline text-sm font-semibold ${isDark ? 'text-slate-400' : 'text-green-200'}`}>
-                                    ·
-                                </span>
-                                <span className={`hidden sm:inline text-sm font-semibold ${isDark ? 'text-slate-300' : 'text-green-100'}`}>
-                                    Farmer World Wellbeing Web
-                                </span>
-                            </div>
-                        </div>
-                    </Link>
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setServicesOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
-                    {/* ── Desktop nav ── */}
-                    <div className="hidden md:flex items-center gap-0.5">
-                        <nav className="flex items-center">
-                            {navItems.map(({ label, to }) => (
-                                <NavLink
-                                    key={label}
-                                    to={to}
-                                    end={to === '/'}
-                                    className={({ isActive }) =>
-                                        `relative px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
-                                            isActive
-                                                ? isDark
-                                                    ? 'text-blue-300 bg-blue-950/60'
-                                                    : 'text-yellow-200 bg-white/20'
-                                                : isDark
-                                                    ? 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
-                                                    : 'text-green-100 hover:text-white hover:bg-white/15'
-                                        }`
-                                    }
-                                >
-                                    {({ isActive }) => (
-                                        <>
-                                            {label}
-                                            {isActive && (
-                                                <span className={`absolute bottom-1 left-4 right-4 h-[2px] rounded-full ${isDark ? 'bg-blue-400' : 'bg-yellow-300'}`} />
-                                            )}
-                                        </>
-                                    )}
-                                </NavLink>
-                            ))}
-                        </nav>
+  return (
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+      {/* Subtle institutional trust accent bar */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#0F2942] via-blue-700 to-emerald-600" />
 
-                        {/* Divider */}
-                        <div className={`w-px h-5 mx-2 ${isDark ? 'bg-slate-700' : 'bg-white/20'}`} />
+      <div className="max-w-6xl mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+        {/* Brand Lockup */}
+        <Link to="/" className="flex items-center gap-3 flex-shrink-0 group">
+          <div className="relative flex-shrink-0 rounded-full p-0.5 bg-slate-100 ring-1 ring-slate-200 group-hover:ring-blue-300 transition-all duration-200">
+            <img
+              src={logo}
+              alt="FW3 Logo"
+              className="h-9 w-9 rounded-full object-cover block"
+            />
+          </div>
+          <div className="leading-tight">
+            <div className="flex items-center gap-2">
+              <span className="text-base font-extrabold tracking-tight text-[#0F2942]">
+                FW3
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80">
+                <ShieldCheckIcon className="w-3.5 h-3.5" />
+                Verified Portal
+              </span>
+            </div>
+            <p className="hidden sm:block text-xs font-medium text-slate-500">
+              Farmer World Wellbeing Web
+            </p>
+          </div>
+        </Link>
 
-                        <ThemeToggle />
-                    </div>
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex items-center gap-1">
+          <nav className="flex items-center gap-1">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${
+                  isActive
+                    ? "text-blue-700 bg-blue-50/90"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
+                }`
+              }
+            >
+              Home
+            </NavLink>
 
-                    {/* ── Mobile controls ── */}
-                    <div className="md:hidden flex items-center gap-2">
-                        <ThemeToggle />
-                        <button
-                            aria-label="Toggle menu"
-                            onClick={() => setMobileOpen(o => !o)}
-                            className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors duration-200 ${
-                                isDark
-                                    ? 'text-slate-300 hover:bg-slate-800'
-                                    : 'text-white hover:bg-white/15'
-                            }`}
-                        >
-                            {mobileOpen ? (
-                                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                            ) : (
-                                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                                </svg>
-                            )}
-                        </button>
-                    </div>
+            {/* Services Dropdown */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                onClick={() => setServicesOpen((o) => !o)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${
+                  isServiceActive || servicesOpen
+                    ? "text-blue-700 bg-blue-50/90"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
+                }`}
+              >
+                Services
+                <ChevronDownIcon
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    servicesOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {servicesOpen && (
+                <div className="absolute left-0 mt-2 w-72 rounded-xl bg-white border border-slate-200 shadow-xl shadow-slate-900/10 py-2 z-50">
+                  <div className="px-3.5 py-1.5 border-b border-slate-100 mb-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      Farmer Services
+                    </p>
+                  </div>
+                  {SERVICE_LINKS.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      className={({ isActive }) =>
+                        `block px-3.5 py-2 mx-1.5 rounded-lg transition-colors duration-150 ${
+                          isActive
+                            ? "bg-blue-50 text-blue-800"
+                            : "text-slate-700 hover:bg-slate-50"
+                        }`
+                      }
+                    >
+                      <p className="text-sm font-semibold leading-snug">{item.label}</p>
+                      <p className="text-xs text-slate-500">{item.desc}</p>
+                    </NavLink>
+                  ))}
                 </div>
+              )}
+            </div>
 
-                {/* ── Mobile dropdown ── */}
-                {mobileOpen && (
-                    <div className={`md:hidden border-t px-4 py-2 space-y-0.5 ${
-                        isDark
-                            ? 'border-slate-800 bg-slate-900'
-                            : 'border-green-600/40 bg-green-800'
-                    }`}>
-                        {navItems.map(({ label, to }) => (
-                            <NavLink
-                                key={label}
-                                to={to}
-                                end={to === '/'}
-                                onClick={() => setMobileOpen(false)}
-                                className={({ isActive }) =>
-                                    `flex items-center px-3 py-2.5 rounded-lg text-sm font-semibold transition-all duration-150 ${
-                                        isActive
-                                            ? isDark ? 'bg-blue-950/60 text-blue-300' : 'bg-white/20 text-yellow-200'
-                                            : isDark ? 'text-slate-300 hover:bg-slate-800/80 hover:text-slate-100' : 'text-green-100 hover:bg-white/10 hover:text-white'
-                                    }`
-                                }
-                            >
-                                {label}
-                            </NavLink>
-                        ))}
-                    </div>
-                )}
-            </header>
-        </>
-    );
+            {NAV_ITEMS.filter((i) => i.to !== "/").map(({ label, to }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  `px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${
+                    isActive
+                      ? "text-blue-700 bg-blue-50/90"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="w-px h-5 bg-slate-200 mx-2.5" />
+
+          <Link
+            to="/assistance-dashboard"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-blue-700 text-white hover:bg-blue-800 shadow-sm transition-colors duration-150"
+          >
+            <BuildingLibraryIcon className="w-4 h-4" />
+            Schemes & Claims
+          </Link>
+        </div>
+
+        {/* Mobile Controls */}
+        <button
+          type="button"
+          aria-label="Toggle navigation menu"
+          onClick={() => setMobileOpen((o) => !o)}
+          className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
+        >
+          {mobileOpen ? (
+            <XMarkIcon className="h-6 w-6" />
+          ) : (
+            <Bars3Icon className="h-6 w-6" />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+          {NAV_ITEMS.map(({ label, to }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === "/"}
+              className={({ isActive }) =>
+                `block px-3 py-2.5 rounded-lg text-sm font-semibold ${
+                  isActive
+                    ? "bg-blue-50 text-blue-700"
+                    : "text-slate-700 hover:bg-slate-50"
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+
+          <div className="pt-2 pb-1 px-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              Services
+            </p>
+          </div>
+          {SERVICE_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `block px-3 py-2 rounded-lg text-sm font-medium ${
+                  isActive
+                    ? "bg-blue-50 text-blue-700 font-semibold"
+                    : "text-slate-600 hover:bg-slate-50"
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </header>
+  );
 }
 
 export default Header;
