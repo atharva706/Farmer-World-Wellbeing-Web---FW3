@@ -56,12 +56,12 @@ const Contact = () => {
   return (
     <Layout>
       {/* Page Header */}
-      <section className="bg-white border-b border-[#D6DFE9] py-12">
+      <section className="gov-page-header py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
+          <p className="gov-eyebrow text-[#194B8A] mb-2">
             Verified Government Resources
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B2447] mb-2">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-[#0B2447] mb-2">
             Official Agricultural Portals
           </h1>
           <p className="text-base text-slate-600 max-w-2xl">
@@ -81,27 +81,27 @@ const Contact = () => {
                 href={contact.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col p-6 gov-card hover:border-[#194B8A] hover:shadow-[0_3px_10px_rgba(11,36,71,0.07)] transition-all duration-150"
+                className="group flex flex-col p-6 gov-card-interactive"
               >
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#194B8A] group-hover:text-white group-hover:border-[#194B8A] transition-colors">
                     <ContactIcon className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600">
                     {contact.badge}
                   </span>
                 </div>
 
-                <h3 className="font-bold text-base text-[#0B2447] group-hover:text-[#194B8A] transition-colors mb-2">
+                <h3 className="font-display font-bold text-base text-[#0B2447] group-hover:text-[#194B8A] transition-colors mb-2">
                   {contact.name}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-1">
                   {contact.desc}
                 </p>
 
-                <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-[#194B8A]">
+                <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between font-mono text-xs font-semibold text-[#194B8A]">
                   <span className="truncate">{contact.domain}</span>
-                  <ArrowTopRightOnSquareIcon className="w-4 h-4 flex-shrink-0 ml-2" />
+                  <ArrowTopRightOnSquareIcon className="w-4 h-4 flex-shrink-0 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </a>
             );

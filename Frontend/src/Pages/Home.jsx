@@ -109,27 +109,27 @@ function ServiceCard(props) {
   return (
     <Link
       to={link}
-      className="group flex flex-col rounded-lg bg-white border border-[#D6DFE9] p-6 shadow-[0_1px_2px_rgba(11,36,71,0.04)] hover:border-[#194B8A] hover:shadow-[0_3px_10px_rgba(11,36,71,0.07)] transition-all duration-150"
+      className="group flex flex-col p-6 gov-card-interactive"
     >
       <div className="flex items-start justify-between gap-4 mb-4">
-        <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
+        <div className="w-10 h-10 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#194B8A] group-hover:text-white group-hover:border-[#194B8A] transition-colors duration-150">
           <CardIcon className="w-5 h-5" />
         </div>
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded">
+        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full">
           {category}
         </span>
       </div>
 
-      <h3 className="text-base font-bold text-[#0B2447] group-hover:text-[#194B8A] transition-colors mb-2">
+      <h3 className="font-display text-lg font-bold text-[#0B2447] group-hover:text-[#194B8A] transition-colors mb-2">
         {title}
       </h3>
       <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-1">
         {description}
       </p>
 
-      <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#194B8A]">
+      <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-wider text-[#194B8A]">
         <span>Open Service</span>
-        <ArrowRightIcon className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-150" />
+        <ArrowRightIcon className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-150" />
       </div>
     </Link>
   );
@@ -139,47 +139,52 @@ function Home() {
   return (
     <Layout>
       {/* Institutional Hero Section */}
-      <section className="bg-white border-b border-[#D6DFE9]">
+      <section className="gov-hero-surface border-b border-[#D6DFE9]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Left Institutional Overview */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-3">
-                Rural Civic &amp; Agricultural Governance Portal
-              </p>
+            <div className="lg:col-span-7 animate-fadeInUp">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF3FA] border border-[#C7D8ED] mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#194B8A]" />
+                <p className="gov-eyebrow text-[#194B8A]">
+                  Rural Civic &amp; Agricultural Governance Portal
+                </p>
+              </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#0B2447] leading-[1.15] mb-5">
+              <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-tight text-[#0B2447] leading-[1.14] mb-5">
                 Dependable Digital Infrastructure for{" "}
-                <span className="text-[#194B8A]">India&apos;s Farmers</span>
+                <span className="italic text-[#194B8A] font-semibold">
+                  India&apos;s Farmers
+                </span>
               </h1>
 
-              <p className="text-base text-slate-600 leading-relaxed mb-7 max-w-2xl">
+              <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed mb-7 max-w-2xl">
                 FW3 unifies certified soil diagnostics, rapid government disaster relief, transparent village market elections, and regulated livestock trade in one accessible public platform.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
                 <Link
                   to="/soil-testing"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-semibold text-sm bg-[#194B8A] text-white hover:bg-[#12386B] transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 gov-btn-primary text-sm"
                 >
                   Book Soil Testing
                   <ArrowRightIcon className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/assistance-dashboard"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-semibold text-sm bg-white text-[#0B2447] border border-[#CBD5E1] hover:border-[#194B8A] hover:bg-[#F8FAFC] transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 gov-btn-secondary text-sm"
                 >
                   Explore Government Schemes
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-5 border-t border-slate-200">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-5 border-t border-slate-200/90">
                 {TRUST_SIGNALS.map((signal) => {
                   const SignalIcon = signal.Icon;
                   return (
                     <div
                       key={signal.text}
-                      className="flex items-center gap-2 text-xs font-semibold text-slate-600"
+                      className="flex items-center gap-2 text-xs font-medium text-slate-600"
                     >
                       <SignalIcon className="w-4 h-4 text-[#194B8A] flex-shrink-0" />
                       <span>{signal.text}</span>
@@ -191,12 +196,12 @@ function Home() {
 
             {/* Right Quick Citizen Services Panel */}
             <div className="lg:col-span-5">
-              <div className="rounded-lg bg-[#F8FAFC] border border-[#D6DFE9] border-t-4 border-t-[#194B8A] overflow-hidden">
+              <div className="gov-card border-t-4 border-t-[#194B8A] bg-[#F8FAFC] overflow-hidden">
                 <div className="px-5 py-3.5 bg-white border-b border-[#D6DFE9] flex items-center justify-between">
-                  <h2 className="text-sm font-bold text-[#0B2447] uppercase tracking-wider">
+                  <h2 className="font-display text-sm font-bold text-[#0B2447] uppercase tracking-wider">
                     Citizen Quick Access
                   </h2>
-                  <span className="text-[11px] font-semibold text-[#194B8A] bg-[#EDF3FA] px-2 py-0.5 rounded border border-[#C7D8ED]">
+                  <span className="font-mono text-[10.5px] font-semibold text-[#194B8A] bg-[#EDF3FA] px-2.5 py-0.5 rounded-full border border-[#C7D8ED]">
                     Direct Links
                   </span>
                 </div>
@@ -209,12 +214,12 @@ function Home() {
                       className="flex items-center justify-between px-5 py-3.5 hover:bg-white transition-colors group"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#0B2447] group-hover:text-[#194B8A]">
+                        <p className="font-display text-sm font-semibold text-[#0B2447] group-hover:text-[#194B8A] transition-colors">
                           {item.label}
                         </p>
                         <p className="text-xs text-slate-500 mt-0.5">{item.meta}</p>
                       </div>
-                      <ChevronRightIcon className="w-4 h-4 text-slate-400 group-hover:text-[#194B8A] flex-shrink-0" />
+                      <ChevronRightIcon className="w-4 h-4 text-slate-400 group-hover:text-[#194B8A] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -224,7 +229,7 @@ function Home() {
                     <PhoneIcon className="w-3.5 h-3.5 text-[#194B8A]" />
                     24/7 Disaster Relief Desk
                   </span>
-                  <span className="font-bold text-[#194B8A] tabular-nums">
+                  <span className="font-mono font-bold text-[#194B8A] tabular-nums">
                     Helpline 1078
                   </span>
                 </div>
@@ -240,10 +245,10 @@ function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 md:divide-x divide-[#D6DFE9]">
             {STATS.map(({ value, label }) => (
               <div key={label} className="py-6 px-4 text-center">
-                <p className="text-2xl md:text-3xl font-bold text-[#0B2447] tabular-nums">
+                <p className="gov-stat-value text-2xl md:text-3xl font-extrabold text-[#0B2447]">
                   {value}
                 </p>
-                <p className="text-xs font-semibold mt-1 uppercase tracking-wider text-slate-500">
+                <p className="gov-eyebrow mt-1.5 text-slate-500">
                   {label}
                 </p>
               </div>
@@ -256,10 +261,10 @@ function Home() {
       <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#D6DFE9]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-1.5">
+            <p className="gov-eyebrow text-[#194B8A] mb-1.5">
               Platform Modules
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0B2447]">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#0B2447]">
               Essential Farmer Services
             </h2>
           </div>
@@ -276,13 +281,14 @@ function Home() {
       </section>
 
       {/* Institutional Accountability Banner */}
-      <section className="bg-[#0B2447] border-t border-[#194B8A] py-12 px-4 sm:px-6">
+      <section className="gov-navy-mesh border-t border-[#194B8A] py-14 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center text-white">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#93BCEE] mb-2">
+          <p className="gov-eyebrow text-[#93BCEE] mb-2.5">
             Accountability &amp; Local Governance
           </p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
-            Built for Transparency in Every Village
+          <h2 className="font-editorial text-2xl md:text-3xl font-semibold mb-3 tracking-tight">
+            Built for Transparency in{" "}
+            <span className="italic text-[#93BCEE]">Every Village</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-7 leading-relaxed">
             FW3 bridges rural farmers and local administration — ensuring eligible schemes are claimed, emergency alerts reach authorities promptly, and fair market pricing is upheld.
@@ -290,13 +296,13 @@ function Home() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/about"
-              className="px-5 py-2.5 rounded-md bg-white text-[#0B2447] font-semibold text-sm hover:bg-slate-100 transition-colors"
+              className="font-display px-5 py-2.5 rounded-md bg-white text-[#0B2447] font-semibold text-sm hover:bg-slate-100 transition-colors shadow-sm"
             >
               Read Our Mission
             </Link>
             <Link
               to="/contact"
-              className="px-5 py-2.5 rounded-md bg-[#194B8A] text-white border border-[#2D64A8] font-semibold text-sm hover:bg-[#12386B] transition-colors"
+              className="font-display px-5 py-2.5 rounded-md bg-[#194B8A] text-white border border-[#2D64A8] font-semibold text-sm hover:bg-[#12386B] transition-colors shadow-sm"
             >
               Official Gov Directory
             </Link>

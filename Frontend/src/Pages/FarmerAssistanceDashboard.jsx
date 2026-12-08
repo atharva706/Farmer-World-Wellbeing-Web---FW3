@@ -81,7 +81,7 @@ const StatusBadge = ({ status }) => {
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold border ${cfg.cls}`}
+      className={`font-mono inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${cfg.cls}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
       {status}
@@ -147,7 +147,7 @@ const FarmerAssistanceDashboard = () => {
                 Eligibility: {s.eligibility}
               </p>
               <div className="flex items-center justify-between mt-4 pt-3.5 border-t border-slate-200/80 flex-wrap gap-3">
-                <span className="text-sm font-bold text-[#166534]">{s.amount}</span>
+                <span className="font-display text-sm font-bold text-[#166534]">{s.amount}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -334,12 +334,12 @@ const FarmerAssistanceDashboard = () => {
 
   return (
     <Layout>
-      <section className="bg-white border-b border-[#D6DFE9]">
+      <section className="gov-page-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
+          <p className="gov-eyebrow text-[#194B8A] mb-2">
             Government Assistance
           </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-[#0B2447] mb-2">
+          <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0B2447] mb-2">
             Assistance Dashboard
           </h1>
           <p className="text-base text-slate-600 max-w-xl">
@@ -350,7 +350,7 @@ const FarmerAssistanceDashboard = () => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Tabs */}
-        <div className="inline-flex flex-wrap gap-1 p-1 rounded-md bg-white border border-[#D6DFE9] mb-8">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-white border border-[#D6DFE9] shadow-xs mb-8">
           {TABS.map((tab) => {
             const TabIcon = tab.Icon;
             return (
@@ -358,7 +358,7 @@ const FarmerAssistanceDashboard = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-semibold transition-colors cursor-pointer ${
+                className={`font-display flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
                   activeTab === tab.id
                     ? "bg-[#194B8A] text-white"
                     : "text-slate-600 hover:text-[#0B2447] hover:bg-slate-50"

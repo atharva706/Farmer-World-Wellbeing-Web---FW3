@@ -116,12 +116,12 @@ const DealCommitee = () => {
   return (
     <Layout>
       {/* Page Header */}
-      <section className="bg-white border-b border-[#D6DFE9]">
+      <section className="gov-page-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
+          <p className="gov-eyebrow text-[#194B8A] mb-2">
             Livestock Oversight
           </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-[#0B2447] mb-2">
+          <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0B2447] mb-2">
             Village Deal Committee
           </h1>
           <p className="text-base text-slate-600 max-w-xl">
@@ -146,11 +146,11 @@ const DealCommitee = () => {
                 key={stat.label}
                 className="gov-card p-4 flex items-center gap-3.5"
               >
-                <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
                   <StatIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-bold text-lg text-[#0B2447] leading-tight tabular-nums">
+                  <p className="gov-stat-value font-bold text-lg text-[#0B2447] leading-tight">
                     {stat.val}
                   </p>
                   <p className="text-xs font-medium text-slate-500">{stat.label}</p>
@@ -164,7 +164,7 @@ const DealCommitee = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         {/* Livestock Listings */}
         <div>
-          <h2 className="font-bold text-xl text-[#0B2447] mb-4 flex items-center gap-2">
+          <h2 className="font-display font-bold text-xl text-[#0B2447] mb-4 flex items-center gap-2">
             <ScaleIcon className="h-5 w-5 text-[#194B8A]" />
             Current Livestock Listings
           </h2>
@@ -175,13 +175,13 @@ const DealCommitee = () => {
                 className="gov-card p-5"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <p className="font-semibold text-sm text-slate-700">{l.type}</p>
+                  <p className="font-display font-semibold text-sm text-slate-700">{l.type}</p>
                   <ShieldCheckIcon className="w-4 h-4 text-[#166534]" />
                 </div>
-                <p className="text-3xl font-bold text-[#0B2447] tabular-nums mb-1">
+                <p className="gov-stat-value text-3xl font-extrabold text-[#0B2447] mb-1">
                   {l.count}
                 </p>
-                <p className="text-xs font-medium text-[#166534]">{l.trend}</p>
+                <p className="font-mono text-xs font-medium text-[#166534]">{l.trend}</p>
               </div>
             ))}
           </div>
@@ -216,7 +216,7 @@ const DealCommitee = () => {
                 },
               ].map(({ title, desc }, i) => (
                 <div key={title} className="flex items-start gap-3.5">
-                  <span className="w-7 h-7 rounded bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                  <span className="font-mono w-7 h-7 rounded bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
                     {i + 1}
                   </span>
                   <div>
@@ -237,7 +237,7 @@ const DealCommitee = () => {
                   Committee Election
                 </h2>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED]">
+              <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED]">
                 {data.election.status}
               </span>
             </div>
@@ -306,7 +306,7 @@ const DealCommitee = () => {
                   <p className="font-semibold text-sm text-[#0B2447]">{m.name}</p>
                   <p className="text-xs text-slate-500">{m.role}</p>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">
+                <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">
                   {m.status}
                 </span>
               </div>

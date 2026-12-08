@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -41,7 +43,7 @@ const INITIAL_FORM = {
   landInAcres: "",
 };
 
-const Signup = ({setIsAuthenticated}) => {
+const Signup = ({ setIsAuthenticated }) => {
   const navigate = useNavigate();
   const [selectedPortal, setSelectedPortal] = useState(null);
   const [formData, setFormData] = useState(INITIAL_FORM);
@@ -73,7 +75,6 @@ const Signup = ({setIsAuthenticated}) => {
 
     setLoading(true);
     setError("");
-    setIsAuthenticated(true)
 
     const payload = {
       name: formData.name.trim(),
@@ -94,6 +95,7 @@ const Signup = ({setIsAuthenticated}) => {
         if (response.data.user) {
           localStorage.setItem("user", JSON.stringify(response.data.user));
         }
+        setIsAuthenticated?.(true);
         setFormData(INITIAL_FORM);
         navigate("/", { replace: true });
       } else {
@@ -102,7 +104,7 @@ const Signup = ({setIsAuthenticated}) => {
     } catch (err) {
       setError(
         err.response?.data?.message ||
-          "Unable to connect to the server. Please try again."
+        "Unable to connect to the server. Please try again."
       );
     } finally {
       setLoading(false);
@@ -112,7 +114,7 @@ const Signup = ({setIsAuthenticated}) => {
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#F4F6F9]">
       {/* Left Brand Panel — Institutional Navy */}
-      <section className="bg-[#0B2447] border-b-4 lg:border-b-0 lg:border-r-4 border-[#194B8A] flex items-center px-8 py-14 sm:px-14 lg:px-20">
+      <section className="gov-navy-mesh border-b-4 lg:border-b-0 lg:border-r-4 border-[#194B8A] flex items-center px-8 py-14 sm:px-14 lg:px-20">
         <div className="max-w-md">
           <div className="flex items-center gap-3 mb-7">
             <img
@@ -121,7 +123,7 @@ const Signup = ({setIsAuthenticated}) => {
               className="h-11 w-11 rounded-full object-cover ring-2 ring-white/25"
             />
             <div>
-              <span className="block text-sm font-bold tracking-wider uppercase text-[#93BCEE]">
+              <span className="font-mono block text-xs font-bold tracking-widest uppercase text-[#93BCEE]">
                 FW3 Portal
               </span>
               <span className="block text-xs text-slate-300">
@@ -130,10 +132,10 @@ const Signup = ({setIsAuthenticated}) => {
             </div>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-[40px] font-bold text-white leading-[1.16] tracking-tight">
+          <h1 className="font-editorial text-3xl sm:text-[42px] font-semibold text-white leading-[1.15] tracking-tight">
             Farmer World
             <br />
-            Wellbeing Web
+            <span className="italic text-[#93BCEE]">Wellbeing Web</span>
           </h1>
           <p className="mt-5 text-[15px] sm:text-base text-slate-300 leading-relaxed">
             Empowering rural communities with certified soil diagnostics,
@@ -153,10 +155,10 @@ const Signup = ({setIsAuthenticated}) => {
         <div className="w-full max-w-[420px]">
           {!activePortal ? (
             <div className="animate-fadeInUp">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-1.5">
+              <p className="gov-eyebrow text-[#194B8A] mb-2">
                 Citizen Access
               </p>
-              <h2 className="font-display text-2xl sm:text-[28px] font-bold text-[#0B2447] tracking-tight">
+              <h2 className="font-editorial text-2xl sm:text-[30px] font-semibold text-[#0B2447] tracking-tight">
                 Welcome to FW3
               </h2>
               <p className="mt-2 text-sm text-slate-600">
@@ -169,22 +171,32 @@ const Signup = ({setIsAuthenticated}) => {
                     key={portal.id}
                     type="button"
                     onClick={() => handlePortalSelect(portal.id)}
-                    className="w-full flex items-center justify-between gap-4 px-5 py-4 rounded-md border border-[#D6DFE9] bg-white text-left hover:border-[#194B8A] hover:bg-[#F8FAFC] transition-colors duration-150 cursor-pointer group"
+                    className="w-full flex items-center justify-between gap-4 px-5 py-4 gov-card-interactive text-left cursor-pointer group"
                   >
                     <div>
-                      <span className="block text-[15px] font-bold text-[#0B2447] group-hover:text-[#194B8A]">
+                      <span className="font-display block text-[15px] font-bold text-[#0B2447] group-hover:text-[#194B8A] transition-colors">
                         {portal.label}
                       </span>
-                      <span className="block text-xs text-slate-500 mt-0.5">
+                      <span className="block text-xs text-slate-500 mt-0.5 leading-relaxed">
                         {portal.desc}
                       </span>
                     </div>
-                    <ArrowRightIcon className="w-4 h-4 text-slate-400 group-hover:text-[#194B8A] flex-shrink-0 transition-colors" />
+                    <ArrowRightIcon className="w-4 h-4 text-slate-400 group-hover:text-[#194B8A] group-hover:translate-x-0.5 flex-shrink-0 transition-all" />
                   </button>
                 ))}
               </div>
 
-              <p className="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500">
+              <div className="mt-7 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                <span>Already have an account?</span>
+                <Link
+                  to="/login"
+                  className="font-display font-semibold text-[#194B8A] hover:underline"
+                >
+                  Sign in here
+                </Link>
+              </div>
+
+              <p className="mt-6 text-xs text-slate-500">
                 &copy; 2026 FW3 — Farmer World Wellbeing Web. All rights reserved.
               </p>
             </div>
@@ -196,17 +208,17 @@ const Signup = ({setIsAuthenticated}) => {
                   setSelectedPortal(null);
                   setError("");
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B2447] mb-5 transition-colors cursor-pointer"
+                className="font-display inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B2447] mb-5 transition-colors cursor-pointer"
               >
                 <ArrowLeftIcon className="w-3.5 h-3.5" />
                 Back to portals
               </button>
 
-              <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] mb-2.5">
+              <span className="font-mono inline-block text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] mb-2.5">
                 {activePortal.label}
               </span>
 
-              <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#0B2447] tracking-tight">
+              <h2 className="font-editorial text-2xl sm:text-[28px] font-semibold text-[#0B2447] tracking-tight">
                 {activePortal.heading}
               </h2>
               <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
@@ -332,6 +344,17 @@ const Signup = ({setIsAuthenticated}) => {
                   {loading ? "Creating Account..." : "Create Account"}
                 </button>
               </form>
+
+
+              <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                <span>Already have an account?</span>
+                <Link
+                  to="/login"
+                  className="font-display font-semibold text-[#194B8A] hover:underline"
+                >
+                  Sign in here
+                </Link>
+              </div>
 
               <p className="mt-6 text-xs text-slate-500">
                 &copy; 2026 FW3 — Farmer World Wellbeing Web. All rights reserved.

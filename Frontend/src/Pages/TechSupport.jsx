@@ -84,12 +84,12 @@ const TechSupport = () => {
   return (
     <Layout>
       {/* Page Header */}
-      <section className="bg-white border-b border-[#D6DFE9]">
+      <section className="gov-page-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
+          <p className="gov-eyebrow text-[#194B8A] mb-2">
             Tech Support &amp; Adoption
           </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-[#0B2447] mb-2">
+          <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0B2447] mb-2">
             Village Tech Adoption Team
           </h1>
           <p className="text-base text-slate-600 max-w-xl">
@@ -108,11 +108,11 @@ const TechSupport = () => {
                 key={stat.label}
                 className="gov-card p-4 flex items-center gap-3.5"
               >
-                <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
                   <StatIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-bold text-lg text-[#0B2447] leading-tight tabular-nums">
+                  <p className="gov-stat-value font-bold text-lg text-[#0B2447] leading-tight">
                     {stat.val}
                   </p>
                   <p className="text-xs font-medium text-slate-500">{stat.label}</p>
@@ -184,7 +184,7 @@ const TechSupport = () => {
             </div>
 
             <div className="gov-card p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#194B8A] mb-4 pb-2 border-b border-slate-200">
+              <p className="gov-eyebrow text-[#194B8A] mb-4 pb-2 border-b border-slate-200">
                 Operational Process
               </p>
               <ol className="space-y-3.5">
@@ -196,7 +196,7 @@ const TechSupport = () => {
                   "Platform refinements deployed back to the community",
                 ].map((text, i) => (
                   <li key={text} className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center text-xs font-bold flex-shrink-0">
+                    <span className="font-mono w-7 h-7 rounded-full bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center text-xs font-bold flex-shrink-0">
                       {i + 1}
                     </span>
                     <span className="text-sm text-slate-600">{text}</span>

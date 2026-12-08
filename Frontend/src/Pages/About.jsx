@@ -48,13 +48,13 @@ const About = () => {
   return (
     <Layout>
       {/* Page Header */}
-      <section className="bg-white border-b border-[#D6DFE9] py-12">
+      <section className="gov-page-header py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
+          <p className="gov-eyebrow text-[#194B8A] mb-2">
             About the Initiative
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B2447] mb-3">
-            Farmer World Wellbeing Web (FW3)
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-[#0B2447] mb-3">
+            Farmer World Wellbeing Web <span className="italic text-[#194B8A]">(FW3)</span>
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-3xl">
             FW3 is a village-level digital governance and agricultural portal designed to empower rural Indian farmers through reliable services, transparent committees, and direct administrative connectivity.
@@ -66,10 +66,10 @@ const About = () => {
       <section className="py-12 border-b border-[#D6DFE9]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-7 pb-4 border-b border-[#D6DFE9]">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-1">
+            <p className="gov-eyebrow text-[#194B8A] mb-1">
               Portal Architecture
             </p>
-            <h2 className="text-2xl font-bold text-[#0B2447]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#0B2447]">
               Six Pillars of FW3
             </h2>
           </div>
@@ -80,12 +80,12 @@ const About = () => {
               return (
                 <div
                   key={pillar.title}
-                  className="gov-card p-6"
+                  className="gov-card p-6 hover:border-[#194B8A] transition-colors duration-150"
                 >
-                  <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center mb-4">
                     <PillarIcon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-base text-[#0B2447] mb-1.5">
+                  <h3 className="font-display font-bold text-base text-[#0B2447] mb-1.5">
                     {pillar.title}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
@@ -100,10 +100,10 @@ const About = () => {
       <section className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
         <div className="gov-card overflow-hidden">
           <div className="gov-panel-header px-7 py-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-0.5">
+            <p className="gov-eyebrow text-[#194B8A] mb-0.5">
               Operational Framework
             </p>
-            <h2 className="text-xl font-bold text-[#0B2447]">
+            <h2 className="font-display text-xl font-bold text-[#0B2447]">
               Our Mission in Detail
             </h2>
           </div>
@@ -126,14 +126,14 @@ const About = () => {
             <div className="pt-5 border-t border-slate-200 flex flex-wrap gap-3">
               <Link
                 to="/soil-testing"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#194B8A] text-white text-sm font-semibold hover:bg-[#12386B] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 gov-btn-primary text-sm"
               >
                 Book Soil Test
                 <ArrowRightIcon className="w-4 h-4" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white border border-[#CBD5E1] text-[#0B2447] text-sm font-semibold hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 gov-btn-secondary text-sm"
               >
                 Official Gov Directory
               </Link>

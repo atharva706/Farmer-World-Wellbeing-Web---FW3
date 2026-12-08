@@ -58,13 +58,13 @@ const GovAssistance = () => {
   return (
     <Layout>
       {/* Page Header */}
-      <section className="bg-white border-b border-[#D6DFE9]">
+      <section className="gov-page-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#991B1B] mb-2">
+            <p className="gov-eyebrow text-[#991B1B] mb-2">
               Emergency &amp; Relief Module
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold text-[#0B2447] mb-2">
+            <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0B2447] mb-2">
               Government Assistance
             </h1>
             <p className="text-base text-slate-600 max-w-xl">
@@ -227,7 +227,7 @@ const GovAssistance = () => {
           {/* Right Sidebar (2/5) */}
           <div className="lg:col-span-2 space-y-6">
             <div className="gov-card p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#194B8A] mb-4 pb-2 border-b border-slate-200">
+              <p className="gov-eyebrow text-[#194B8A] mb-4 pb-2 border-b border-slate-200">
                 Dispatch Workflow
               </p>
               <ol className="space-y-3.5">
@@ -238,7 +238,7 @@ const GovAssistance = () => {
                   "District relief assessment and fund disbursal begins",
                 ].map((text, i) => (
                   <li key={text} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] flex-shrink-0 flex items-center justify-center text-xs font-bold">
+                    <span className="font-mono w-6 h-6 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] flex-shrink-0 flex items-center justify-center text-xs font-bold">
                       {i + 1}
                     </span>
                     <span className="text-sm text-slate-600">{text}</span>
@@ -249,10 +249,10 @@ const GovAssistance = () => {
 
             <div className="gov-card border-t-4 border-t-[#194B8A] p-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-9 h-9 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center">
                   <BuildingLibraryIcon className="h-5 w-5" />
                 </div>
-                <h3 className="font-bold text-base text-[#0B2447]">
+                <h3 className="font-display font-bold text-base text-[#0B2447]">
                   Assistance Dashboard
                 </h3>
               </div>
@@ -282,22 +282,22 @@ const GovAssistance = () => {
             </div>
 
             <div className="rounded-lg bg-[#F8FAFC] border border-[#D6DFE9] p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0B2447] mb-3 flex items-center gap-1.5">
+              <p className="gov-eyebrow text-[#0B2447] mb-3 flex items-center gap-1.5">
                 <PhoneIcon className="w-4 h-4 text-[#991B1B]" />
                 Verified Helplines
               </p>
               <div className="space-y-2 text-sm text-slate-700">
                 <div className="flex justify-between">
                   <span>National Disaster</span>
-                  <span className="font-bold text-[#0B2447] tabular-nums">1078</span>
+                  <span className="font-mono font-bold text-[#0B2447] tabular-nums">1078</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Flood Helpline</span>
-                  <span className="font-bold text-[#0B2447] tabular-nums">1800-180-5766</span>
+                  <span className="font-mono font-bold text-[#0B2447] tabular-nums">1800-180-5766</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Police Control</span>
-                  <span className="font-bold text-[#0B2447] tabular-nums">100</span>
+                  <span className="font-mono font-bold text-[#0B2447] tabular-nums">100</span>
                 </div>
               </div>
             </div>

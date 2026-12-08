@@ -13,6 +13,7 @@ import DealCommitee from "./Pages/DealCommitee";
 import TechSupport from "./Pages/TechSupport";
 
 import Signup from "./Pages/Signup";
+import Login from "./Pages/Login";
 import ProtectedRoute from "./Components/ProtectedRoute"
 
 function ScrollToTop() {
@@ -34,6 +35,7 @@ const App = () => {
 
                 {/* Public Route */}
                 <Route path="/signup" element={<Signup />} />
+                <Route path="/login" element={<Login />} />
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
