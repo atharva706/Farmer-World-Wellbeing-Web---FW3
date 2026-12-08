@@ -2,12 +2,11 @@ import React, { useState, useEffect } from "react";
 import {
   UsersIcon,
   CheckBadgeIcon,
-  ChartBarSquareIcon,
   CalendarDaysIcon,
   ClipboardDocumentCheckIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import Layout from "../Pages/Layout";
+import Layout from "./Layout";
 
 const API_BASE_URL = import.meta.env.VITE_BACKEND_URI;
 const MOCK_FARMER_ID = "FARM101";
@@ -143,8 +142,8 @@ const MarketCommitee = () => {
   if (loading && !data) {
     return (
       <Layout>
-        <div className="flex justify-center items-center min-h-[60vh] gap-3 text-blue-700">
-          <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24">
+        <div className="flex justify-center items-center min-h-[60vh] gap-3 text-[#194B8A]">
+          <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
             <circle
               className="opacity-25"
               cx="12"
@@ -169,7 +168,7 @@ const MarketCommitee = () => {
   if (error) {
     return (
       <Layout>
-        <div className="p-8 max-w-xl mx-auto mt-12 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-center">
+        <div className="p-8 max-w-xl mx-auto mt-12 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-center">
           <p className="font-bold text-lg mb-1">Failed to Load</p>
           <p className="text-sm">{error}</p>
         </div>
@@ -181,26 +180,25 @@ const MarketCommitee = () => {
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200/80">
+      {/* Page Header */}
+      <section className="bg-white border-b border-[#D6DFE9]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 bg-blue-50 text-blue-700 border border-blue-200">
-            <ChartBarSquareIcon className="w-4 h-4" />
+          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
             Market Governance
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-[#0F2942] mb-2">
+          </p>
+          <h1 className="text-3xl md:text-4xl font-bold text-[#0B2447] mb-2">
             Village Market Committee
           </h1>
           <p className="text-base text-slate-600 max-w-xl">
-            <span className="font-semibold text-blue-700">{data.villageName} Village</span>{" "}
+            <span className="font-semibold text-[#194B8A]">{data.villageName} Village</span>{" "}
             · Democratic committee oversight ensuring fair produce pricing (Hamibhav).
           </p>
         </div>
       </section>
 
       {/* Stats Strip */}
-      <section className="bg-slate-50/90 border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <section className="bg-[#F8FAFC] border-b border-[#D6DFE9]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: "Registered Farmers", val: data.stats.totalFarmers, Icon: UserGroupIcon },
             { label: "Votes Cast", val: data.stats.votescast, Icon: CheckBadgeIcon },
@@ -211,13 +209,13 @@ const MarketCommitee = () => {
             return (
               <div
                 key={stat.label}
-                className="rounded-xl bg-white border border-slate-200/80 p-4 flex items-center gap-3.5 shadow-2xs"
+                className="gov-card p-4 flex items-center gap-3.5"
               >
-                <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
                   <StatIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-extrabold text-lg text-[#0F2942] leading-tight tabular-nums">
+                  <p className="font-bold text-lg text-[#0B2447] leading-tight tabular-nums">
                     {stat.val}
                   </p>
                   <p className="text-xs font-medium text-slate-500">{stat.label}</p>
@@ -230,23 +228,23 @@ const MarketCommitee = () => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         {/* Voting Section */}
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
-          <div className="px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-3 flex-wrap">
+        <div className="gov-card overflow-hidden">
+          <div className="gov-panel-header px-6 py-4 flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2.5">
-              <CheckBadgeIcon className="h-5 w-5 text-blue-700" />
-              <h2 className="font-bold text-lg text-[#0F2942]">
+              <CheckBadgeIcon className="h-5 w-5 text-[#194B8A]" />
+              <h2 className="font-bold text-lg text-[#0B2447]">
                 Election Voting Portal
               </h2>
             </div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#166534] inline-block" />
               {data.election.status}
             </div>
           </div>
 
           <div className="p-6 sm:p-7">
             {!isLoggedIn ? (
-              <div className="rounded-xl p-5 bg-amber-50 border border-amber-200 text-amber-900">
+              <div className="rounded-md p-5 bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E]">
                 <p className="font-bold mb-1 text-sm">Voting Access Restricted</p>
                 <p className="text-sm">
                   Please sign in as a registered farmer to participate in committee elections.
@@ -254,7 +252,7 @@ const MarketCommitee = () => {
               </div>
             ) : hasVoted ? (
               <div>
-                <div className="flex items-center gap-2 mb-5 text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+                <div className="flex items-center gap-2 mb-5 text-[#166534] bg-[#F0FDF4] border border-[#BBF7D0] rounded-md px-4 py-3">
                   <CheckBadgeIcon className="h-5 w-5 flex-shrink-0" />
                   <span className="font-bold text-sm">
                     Your vote has been recorded. Live tally below:
@@ -267,20 +265,20 @@ const MarketCommitee = () => {
                       <div key={c.id}>
                         <div className="flex items-center justify-between mb-1.5 gap-2">
                           <div>
-                            <span className="font-semibold text-sm text-[#0F2942]">
+                            <span className="font-semibold text-sm text-[#0B2447]">
                               {c.name}
                             </span>
                             <span className="ml-2 text-xs text-slate-500">
                               {c.platform}
                             </span>
                           </div>
-                          <span className="text-sm font-bold text-blue-700 tabular-nums">
+                          <span className="text-sm font-bold text-[#194B8A] tabular-nums">
                             {pct}%
                           </span>
                         </div>
-                        <div className="h-2.5 rounded-full overflow-hidden bg-slate-100">
+                        <div className="h-2.5 rounded-full overflow-hidden bg-slate-100 border border-slate-200">
                           <div
-                            className="h-full rounded-full bg-blue-700 transition-all duration-700"
+                            className="h-full rounded-full bg-[#194B8A] transition-all duration-700"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -296,10 +294,10 @@ const MarketCommitee = () => {
               <form onSubmit={handleVote}>
                 {voteMsg && (
                   <div
-                    className={`mb-4 rounded-xl px-4 py-3 text-sm font-medium border ${
+                    className={`mb-4 rounded-md px-4 py-3 text-sm font-medium border ${
                       voteMsg.ok
-                        ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                        : "bg-red-50 border-red-200 text-red-800"
+                        ? "bg-[#F0FDF4] border-[#BBF7D0] text-[#166534]"
+                        : "bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]"
                     }`}
                   >
                     {voteMsg.text}
@@ -307,7 +305,7 @@ const MarketCommitee = () => {
                 )}
                 <p className="text-sm text-slate-600 mb-4">
                   Select your preferred candidate for the{" "}
-                  <span className="font-semibold text-slate-800">
+                  <span className="font-semibold text-[#0B2447]">
                     {data.villageName} Market Committee
                   </span>
                   :
@@ -316,16 +314,16 @@ const MarketCommitee = () => {
                   {data.election.candidates.map((c) => (
                     <label
                       key={c.id}
-                      className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all duration-150 ${
+                      className={`flex items-center gap-4 p-4 rounded-md border cursor-pointer transition-all duration-150 ${
                         selected?.id === c.id
-                          ? "border-blue-600 bg-blue-50/70 ring-2 ring-blue-600/20"
-                          : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                          ? "border-[#194B8A] bg-[#EDF3FA] ring-1 ring-[#194B8A]"
+                          : "border-[#D6DFE9] hover:border-slate-400 hover:bg-slate-50"
                       }`}
                     >
                       <div
                         className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
                           selected?.id === c.id
-                            ? "border-blue-700 bg-blue-700"
+                            ? "border-[#194B8A] bg-[#194B8A]"
                             : "border-slate-300 bg-white"
                         }`}
                       >
@@ -342,7 +340,7 @@ const MarketCommitee = () => {
                         className="sr-only"
                       />
                       <div>
-                        <p className="font-bold text-sm text-[#0F2942]">{c.name}</p>
+                        <p className="font-bold text-sm text-[#0B2447]">{c.name}</p>
                         <p className="text-xs text-slate-500 mt-0.5">
                           Platform: {c.platform}
                         </p>
@@ -353,7 +351,7 @@ const MarketCommitee = () => {
                 <button
                   type="submit"
                   disabled={voteLoading || !selected}
-                  className="w-full py-3 rounded-xl font-semibold text-sm bg-blue-700 text-white hover:bg-blue-800 shadow-sm transition-colors disabled:opacity-50"
+                  className="w-full py-3 gov-btn-primary text-sm disabled:opacity-50 cursor-pointer"
                 >
                   {voteLoading ? "Recording Vote..." : "Submit Official Vote"}
                 </button>
@@ -363,11 +361,11 @@ const MarketCommitee = () => {
         </div>
 
         {/* Committee Members */}
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
-          <div className="px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-3 flex-wrap">
+        <div className="gov-card overflow-hidden">
+          <div className="gov-panel-header px-6 py-4 flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2.5">
-              <UsersIcon className="h-5 w-5 text-blue-700" />
-              <h2 className="font-bold text-lg text-[#0F2942]">
+              <UsersIcon className="h-5 w-5 text-[#194B8A]" />
+              <h2 className="font-bold text-lg text-[#0B2447]">
                 Current Committee Members
               </h2>
             </div>
@@ -377,26 +375,26 @@ const MarketCommitee = () => {
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-200/80">
             {data.currentCommittee.map((m, i) => (
               <div
                 key={m.id}
-                className="flex items-center gap-4 px-6 py-4 hover:bg-slate-50/70 transition-colors"
+                className="flex items-center gap-4 px-6 py-4 hover:bg-[#F8FAFC] transition-colors"
               >
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${
                     i === 0
-                      ? "bg-blue-100 text-blue-800 border border-blue-200"
-                      : "bg-slate-100 text-slate-700"
+                      ? "bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED]"
+                      : "bg-slate-100 text-slate-700 border border-slate-200"
                   }`}
                 >
                   {m.initials}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-sm text-[#0F2942]">{m.name}</p>
+                  <p className="font-semibold text-sm text-[#0B2447]">{m.name}</p>
                   <p className="text-xs text-slate-500">{m.role}</p>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">
                   {m.status}
                 </span>
               </div>

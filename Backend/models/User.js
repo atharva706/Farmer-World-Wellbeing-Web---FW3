@@ -19,7 +19,12 @@ const UserSchema = mongoose.Schema({
     },
     landInAcres: {
         type: String,
-        required: true,
+        default: "0",
+    },
+    role: {
+        type: String,
+        enum: ["farmer", "admin"],
+        default: "farmer",
     }
 } , {timestamps : true});
 

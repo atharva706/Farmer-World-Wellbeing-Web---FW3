@@ -9,7 +9,7 @@ import {
   ClipboardDocumentListIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
-import Layout from "../Pages/Layout";
+import Layout from "./Layout";
 
 const fetchDealCommitteeData = async () => {
   await new Promise((r) => setTimeout(r, 400));
@@ -79,8 +79,8 @@ const DealCommitee = () => {
   if (loading) {
     return (
       <Layout>
-        <div className="flex justify-center items-center min-h-[60vh] gap-3 text-blue-700">
-          <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24">
+        <div className="flex justify-center items-center min-h-[60vh] gap-3 text-[#194B8A]">
+          <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
             <circle
               className="opacity-25"
               cx="12"
@@ -105,7 +105,7 @@ const DealCommitee = () => {
   if (error) {
     return (
       <Layout>
-        <div className="p-8 max-w-xl mx-auto mt-12 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-center">
+        <div className="p-8 max-w-xl mx-auto mt-12 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-center">
           <p className="font-bold text-lg mb-1">Failed to Load</p>
           <p className="text-sm">{error}</p>
         </div>
@@ -115,26 +115,25 @@ const DealCommitee = () => {
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200/80">
+      {/* Page Header */}
+      <section className="bg-white border-b border-[#D6DFE9]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 bg-teal-50 text-teal-700 border border-teal-200">
-            <ScaleIcon className="w-4 h-4" />
+          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
             Livestock Oversight
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-[#0F2942] mb-2">
+          </p>
+          <h1 className="text-3xl md:text-4xl font-bold text-[#0B2447] mb-2">
             Village Deal Committee
           </h1>
           <p className="text-base text-slate-600 max-w-xl">
-            <span className="font-semibold text-blue-700">{data.villageName} Village</span>{" "}
+            <span className="font-semibold text-[#194B8A]">{data.villageName} Village</span>{" "}
             · Transparent livestock valuation, health verification, and scheduled Haat trading.
           </p>
         </div>
       </section>
 
       {/* Stats Strip */}
-      <section className="bg-slate-50/90 border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <section className="bg-[#F8FAFC] border-b border-[#D6DFE9]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: "Active Listings", val: data.stats.activeListings, Icon: ClipboardDocumentListIcon },
             { label: "Trades This Month", val: data.stats.tradesThisMonth, Icon: HandRaisedIcon },
@@ -145,13 +144,13 @@ const DealCommitee = () => {
             return (
               <div
                 key={stat.label}
-                className="rounded-xl bg-white border border-slate-200/80 p-4 flex items-center gap-3.5 shadow-2xs"
+                className="gov-card p-4 flex items-center gap-3.5"
               >
-                <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
                   <StatIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-extrabold text-lg text-[#0F2942] leading-tight tabular-nums">
+                  <p className="font-bold text-lg text-[#0B2447] leading-tight tabular-nums">
                     {stat.val}
                   </p>
                   <p className="text-xs font-medium text-slate-500">{stat.label}</p>
@@ -165,24 +164,24 @@ const DealCommitee = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         {/* Livestock Listings */}
         <div>
-          <h2 className="font-bold text-xl text-[#0F2942] mb-4 flex items-center gap-2">
-            <ScaleIcon className="h-5 w-5 text-blue-700" />
+          <h2 className="font-bold text-xl text-[#0B2447] mb-4 flex items-center gap-2">
+            <ScaleIcon className="h-5 w-5 text-[#194B8A]" />
             Current Livestock Listings
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {data.livestock.map((l) => (
               <div
                 key={l.type}
-                className="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-200"
+                className="gov-card p-5"
               >
                 <div className="flex items-center justify-between mb-3">
                   <p className="font-semibold text-sm text-slate-700">{l.type}</p>
-                  <ShieldCheckIcon className="w-4 h-4 text-emerald-600" />
+                  <ShieldCheckIcon className="w-4 h-4 text-[#166534]" />
                 </div>
-                <p className="text-3xl font-extrabold text-[#0F2942] tabular-nums mb-1">
+                <p className="text-3xl font-bold text-[#0B2447] tabular-nums mb-1">
                   {l.count}
                 </p>
-                <p className="text-xs font-medium text-emerald-700">{l.trend}</p>
+                <p className="text-xs font-medium text-[#166534]">{l.trend}</p>
               </div>
             ))}
           </div>
@@ -190,10 +189,10 @@ const DealCommitee = () => {
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Trade Services */}
-          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
-            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center gap-2.5">
-              <HandRaisedIcon className="h-5 w-5 text-blue-700" />
-              <h2 className="font-bold text-base text-[#0F2942]">
+          <div className="gov-card overflow-hidden">
+            <div className="gov-panel-header px-6 py-4 flex items-center gap-2.5">
+              <HandRaisedIcon className="h-5 w-5 text-[#194B8A]" />
+              <h2 className="font-bold text-base text-[#0B2447]">
                 Trade Assistance Services
               </h2>
             </div>
@@ -217,11 +216,11 @@ const DealCommitee = () => {
                 },
               ].map(({ title, desc }, i) => (
                 <div key={title} className="flex items-start gap-3.5">
-                  <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                  <span className="w-7 h-7 rounded bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
                     {i + 1}
                   </span>
                   <div>
-                    <p className="font-semibold text-sm text-[#0F2942]">{title}</p>
+                    <p className="font-semibold text-sm text-[#0B2447]">{title}</p>
                     <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{desc}</p>
                   </div>
                 </div>
@@ -230,32 +229,32 @@ const DealCommitee = () => {
           </div>
 
           {/* Election Card */}
-          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
-            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-2">
+          <div className="gov-card overflow-hidden">
+            <div className="gov-panel-header px-6 py-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <CalendarDaysIcon className="h-5 w-5 text-blue-700" />
-                <h2 className="font-bold text-base text-[#0F2942]">
+                <CalendarDaysIcon className="h-5 w-5 text-[#194B8A]" />
+                <h2 className="font-bold text-base text-[#0B2447]">
                   Committee Election
                 </h2>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED]">
                 {data.election.status}
               </span>
             </div>
 
             <div className="p-6">
-              <div className="rounded-xl p-4 bg-slate-50 border border-slate-200/80 mb-5">
+              <div className="rounded-md p-4 bg-[#F8FAFC] border border-[#D6DFE9] mb-5">
                 <div className="flex items-center justify-between mb-1.5">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Nominations Received
                   </p>
-                  <span className="text-2xl font-extrabold text-[#0F2942] tabular-nums">
+                  <span className="text-2xl font-bold text-[#0B2447] tabular-nums">
                     {data.election.nominations}
                   </span>
                 </div>
                 <p className="text-sm text-slate-600">
                   Submission Deadline:{" "}
-                  <span className="font-bold text-blue-700">
+                  <span className="font-bold text-[#194B8A]">
                     {data.election.deadline}
                   </span>
                 </p>
@@ -266,9 +265,9 @@ const DealCommitee = () => {
               </p>
 
               {nominated ? (
-                <div className="rounded-xl p-4 bg-emerald-50 border border-emerald-300 flex items-center gap-3">
-                  <CheckCircleIcon className="h-5 w-5 text-emerald-600 flex-shrink-0" />
-                  <p className="text-sm font-semibold text-emerald-800">
+                <div className="rounded-md p-4 bg-[#F0FDF4] border border-[#BBF7D0] flex items-center gap-3">
+                  <CheckCircleIcon className="h-5 w-5 text-[#166534] flex-shrink-0" />
+                  <p className="text-sm font-semibold text-[#166534]">
                     Farmer nomination submitted successfully.
                   </p>
                 </div>
@@ -276,7 +275,7 @@ const DealCommitee = () => {
                 <button
                   type="button"
                   onClick={() => setNominated(true)}
-                  className="w-full py-3 rounded-xl font-semibold text-sm bg-blue-700 text-white hover:bg-blue-800 shadow-sm flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 gov-btn-primary text-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <MegaphoneIcon className="h-4 w-4" />
                   Nominate a Farmer
@@ -287,33 +286,33 @@ const DealCommitee = () => {
         </div>
 
         {/* Current Deal Committee */}
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
-          <div className="px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center gap-2.5">
-            <UsersIcon className="h-5 w-5 text-blue-700" />
-            <h2 className="font-bold text-lg text-[#0F2942]">
+        <div className="gov-card overflow-hidden">
+          <div className="gov-panel-header px-6 py-4 flex items-center gap-2.5">
+            <UsersIcon className="h-5 w-5 text-[#194B8A]" />
+            <h2 className="font-bold text-lg text-[#0B2447]">
               Current Deal Committee
             </h2>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-200/80">
             {data.currentCommittee.map((m) => (
               <div
                 key={m.id}
-                className="flex items-center gap-4 px-6 py-4 hover:bg-slate-50/70 transition-colors"
+                className="flex items-center gap-4 px-6 py-4 hover:bg-[#F8FAFC] transition-colors"
               >
-                <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-800 border border-blue-200 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] flex items-center justify-center text-sm font-bold flex-shrink-0">
                   {m.initials}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-sm text-[#0F2942]">{m.name}</p>
+                  <p className="font-semibold text-sm text-[#0B2447]">{m.name}</p>
                   <p className="text-xs text-slate-500">{m.role}</p>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]">
                   {m.status}
                 </span>
               </div>
             ))}
           </div>
-          <div className="px-6 py-3 bg-slate-50 border-t border-slate-200/80">
+          <div className="px-6 py-3 bg-[#F8FAFC] border-t border-[#D6DFE9]">
             <p className="text-xs text-slate-500">
               The Deal Committee operates under the governance charter of the Village Market Committee.
             </p>

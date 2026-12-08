@@ -1,15 +1,16 @@
 import React, { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
-import Home from "./Components/Home";
+
+import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Contact from "./Pages/Contact";
-import SoilTesting from "./Components/SoilTesting";
-import GovAssistance from "./Components/GovAssistance";
-import FarmerAssistanceDashboard from "./Components/FarmerAssistanceDashboard";
-import MarketCommitee from "./Components/MarketCommitee";
-import DealCommitee from "./Components/DealCommitee";
-import TechSupport from "./Components/TechSupport";
+import SoilTesting from "./Pages/SoilTesting";
+import GovAssistance from "./Pages/GovAssistance";
+import FarmerAssistanceDashboard from "./Pages/FarmerAssistanceDashboard";
+import MarketCommitee from "./Pages/MarketCommitee";
+import DealCommitee from "./Pages/DealCommitee";
+import TechSupport from "./Pages/TechSupport";
 
 import Signup from "./Pages/Signup";
 import ProtectedRoute from "./Components/ProtectedRoute"
@@ -33,12 +34,13 @@ const App = () => {
 
                 {/* Public Route */}
                 <Route path="/signup" element={<Signup />} />
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
 
                 {/* Protected Routes */}
                 <Route element={<ProtectedRoute />}>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/contact" element={<Contact />} />
+
                     <Route path="/soil-testing" element={<SoilTesting />} />
                     <Route path="/gov-assistance" element={<GovAssistance />} />
 

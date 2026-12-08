@@ -6,12 +6,11 @@ import {
   UserGroupIcon,
   PaperAirplaneIcon,
   CheckCircleIcon,
-  ComputerDesktopIcon,
   ExclamationTriangleIcon,
   ClipboardDocumentListIcon,
   MapPinIcon,
 } from "@heroicons/react/24/outline";
-import Layout from "../Pages/Layout";
+import Layout from "./Layout";
 
 const API_BASE_URL = import.meta.env.VITE_BACKEND_URI;
 
@@ -82,21 +81,15 @@ const TechSupport = () => {
     }
   };
 
-  const inputCls =
-    "w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600";
-  const labelCls =
-    "block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5";
-
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200/80">
+      {/* Page Header */}
+      <section className="bg-white border-b border-[#D6DFE9]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 bg-indigo-50 text-indigo-700 border border-indigo-200">
-            <ComputerDesktopIcon className="w-4 h-4" />
+          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
             Tech Support &amp; Adoption
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-[#0F2942] mb-2">
+          </p>
+          <h1 className="text-3xl md:text-4xl font-bold text-[#0B2447] mb-2">
             Village Tech Adoption Team
           </h1>
           <p className="text-base text-slate-600 max-w-xl">
@@ -106,20 +99,20 @@ const TechSupport = () => {
       </section>
 
       {/* Stats Strip */}
-      <section className="bg-slate-50/90 border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <section className="bg-[#F8FAFC] border-b border-[#D6DFE9]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
           {TEAM_STATS.map((stat) => {
             const StatIcon = stat.Icon;
             return (
               <div
                 key={stat.label}
-                className="rounded-xl bg-white border border-slate-200/80 p-4 flex items-center gap-3.5 shadow-2xs"
+                className="gov-card p-4 flex items-center gap-3.5"
               >
-                <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
                   <StatIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-extrabold text-lg text-[#0F2942] leading-tight tabular-nums">
+                  <p className="font-bold text-lg text-[#0B2447] leading-tight tabular-nums">
                     {stat.val}
                   </p>
                   <p className="text-xs font-medium text-slate-500">{stat.label}</p>
@@ -134,10 +127,10 @@ const TechSupport = () => {
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Left Column */}
           <div className="space-y-6">
-            <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
-              <div className="px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center gap-2.5">
-                <UserGroupIcon className="h-5 w-5 text-blue-700" />
-                <h2 className="font-bold text-lg text-[#0F2942]">
+            <div className="gov-card overflow-hidden">
+              <div className="gov-panel-header px-6 py-4 flex items-center gap-2.5">
+                <UserGroupIcon className="h-5 w-5 text-[#194B8A]" />
+                <h2 className="font-bold text-lg text-[#0B2447]">
                   Mission &amp; Mandate
                 </h2>
               </div>
@@ -162,11 +155,11 @@ const TechSupport = () => {
                     return (
                       <div
                         key={item.title}
-                        className="rounded-xl p-4 bg-blue-50/60 border border-blue-100 flex items-start gap-3"
+                        className="rounded-md p-4 bg-[#EDF3FA] border border-[#C7D8ED] flex items-start gap-3"
                       >
-                        <ItemIcon className="h-5 w-5 mt-0.5 flex-shrink-0 text-blue-700" />
+                        <ItemIcon className="h-5 w-5 mt-0.5 flex-shrink-0 text-[#194B8A]" />
                         <div>
-                          <p className="font-bold text-sm text-[#0F2942]">{item.title}</p>
+                          <p className="font-bold text-sm text-[#0B2447]">{item.title}</p>
                           <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
                             {item.desc}
                           </p>
@@ -176,13 +169,13 @@ const TechSupport = () => {
                   })}
                 </div>
 
-                <div className="rounded-xl p-4 bg-amber-50 border border-amber-200 flex items-start gap-3">
-                  <ExclamationTriangleIcon className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
+                <div className="rounded-md p-4 bg-[#FFFBEB] border border-[#FDE68A] flex items-start gap-3">
+                  <ExclamationTriangleIcon className="w-5 h-5 text-[#92400E] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wide text-amber-800 mb-0.5">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[#92400E] mb-0.5">
                       Sunset Policy
                     </p>
-                    <p className="text-xs text-amber-900/90 leading-relaxed">
+                    <p className="text-xs text-[#92400E] leading-relaxed">
                       This team is <strong>temporary</strong>. Once the village community achieves independent proficiency with FW3, the team dissolves to keep governance lean.
                     </p>
                   </div>
@@ -190,8 +183,8 @@ const TechSupport = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-4">
+            <div className="gov-card p-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#194B8A] mb-4 pb-2 border-b border-slate-200">
                 Operational Process
               </p>
               <ol className="space-y-3.5">
@@ -203,7 +196,7 @@ const TechSupport = () => {
                   "Platform refinements deployed back to the community",
                 ].map((text, i) => (
                   <li key={text} className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold flex-shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center text-xs font-bold flex-shrink-0">
                       {i + 1}
                     </span>
                     <span className="text-sm text-slate-600">{text}</span>
@@ -214,11 +207,11 @@ const TechSupport = () => {
           </div>
 
           {/* Right Column: Feedback Form */}
-          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden h-fit">
-            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200/80">
+          <div className="gov-card overflow-hidden h-fit">
+            <div className="gov-panel-header px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <LightBulbIcon className="h-5 w-5 text-blue-700" />
-                <h2 className="font-bold text-lg text-[#0F2942]">
+                <LightBulbIcon className="h-5 w-5 text-[#194B8A]" />
+                <h2 className="font-bold text-lg text-[#0B2447]">
                   Submit a Field Report
                 </h2>
               </div>
@@ -229,13 +222,13 @@ const TechSupport = () => {
 
             <div className="p-6">
               {submitStatus === "success" && (
-                <div className="mb-5 rounded-xl p-4 bg-emerald-50 border border-emerald-300 flex items-start gap-3">
-                  <CheckCircleIcon className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <div className="mb-5 rounded-md p-4 bg-[#F0FDF4] border border-[#BBF7D0] flex items-start gap-3">
+                  <CheckCircleIcon className="h-5 w-5 text-[#166534] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-sm text-emerald-900">
+                    <p className="font-bold text-sm text-[#166534]">
                       Report Dispatched
                     </p>
-                    <p className="text-xs text-emerald-800 mt-0.5">
+                    <p className="text-xs text-[#166534] mt-0.5">
                       The central FW3 engineering team has been notified and will review your report shortly.
                     </p>
                   </div>
@@ -243,7 +236,7 @@ const TechSupport = () => {
               )}
 
               {submitStatus === "error" && (
-                <div className="mb-5 rounded-xl p-4 bg-red-50 border border-red-200 text-red-800 text-sm">
+                <div className="mb-5 rounded-md p-4 bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-sm">
                   <strong>Submission Error:</strong>{" "}
                   {errorMessage || "Something went wrong. Please try again."}
                 </div>
@@ -251,7 +244,7 @@ const TechSupport = () => {
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <label className={labelCls}>Your Name / Volunteer ID *</label>
+                  <label className="gov-label">Your Name / Volunteer ID *</label>
                   <input
                     type="text"
                     value={villageTeamMember}
@@ -261,26 +254,26 @@ const TechSupport = () => {
                     }}
                     placeholder="e.g., Sunil Varma (Vol-045)"
                     required
-                    className={inputCls}
+                    className="gov-input"
                   />
                 </div>
 
                 <div>
-                  <label className={labelCls}>Report Category *</label>
+                  <label className="gov-label">Report Category *</label>
                   <div className="space-y-2">
                     {FEEDBACK_TYPES.map(({ value, desc }) => (
                       <label
                         key={value}
-                        className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all duration-150 ${
+                        className={`flex items-center gap-3 p-3.5 rounded-md border cursor-pointer transition-all duration-150 ${
                           feedbackType === value
-                            ? "border-blue-600 bg-blue-50/70 ring-2 ring-blue-600/20"
-                            : "border-slate-200 hover:border-slate-300 bg-white"
+                            ? "border-[#194B8A] bg-[#EDF3FA] ring-1 ring-[#194B8A]"
+                            : "border-[#D6DFE9] hover:border-slate-400 bg-white"
                         }`}
                       >
                         <div
                           className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                             feedbackType === value
-                              ? "border-blue-700 bg-blue-700"
+                              ? "border-[#194B8A] bg-[#194B8A]"
                               : "border-slate-300"
                           }`}
                         >
@@ -300,7 +293,7 @@ const TechSupport = () => {
                           className="sr-only"
                         />
                         <div>
-                          <p className="text-sm font-semibold text-[#0F2942] leading-tight">
+                          <p className="text-sm font-semibold text-[#0B2447] leading-tight">
                             {value}
                           </p>
                           <p className="text-xs text-slate-500 mt-0.5">{desc}</p>
@@ -311,7 +304,7 @@ const TechSupport = () => {
                 </div>
 
                 <div>
-                  <label className={labelCls}>Details &amp; Observations *</label>
+                  <label className="gov-label">Details &amp; Observations *</label>
                   <textarea
                     rows="4"
                     value={feedbackDetails}
@@ -321,14 +314,14 @@ const TechSupport = () => {
                     }}
                     placeholder="Describe the observed issue, adoption challenge, or villager suggestion..."
                     required
-                    className={inputCls}
+                    className="gov-input"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitStatus === "loading"}
-                  className="w-full py-3 rounded-xl font-semibold text-sm bg-blue-700 text-white hover:bg-blue-800 shadow-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+                  className="w-full py-3 gov-btn-primary text-sm flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                 >
                   {submitStatus === "loading" ? (
                     "Sending Report..."

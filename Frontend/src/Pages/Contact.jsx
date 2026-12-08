@@ -6,7 +6,6 @@ import {
   BeakerIcon,
   CurrencyRupeeIcon,
   ArrowTopRightOnSquareIcon,
-  ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import Layout from "./Layout";
 
@@ -56,25 +55,24 @@ const CONTACTS = [
 const Contact = () => {
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200/80 py-14">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-4 bg-blue-50 text-blue-800 border border-blue-200">
-            <ShieldCheckIcon className="w-4 h-4 text-blue-700" />
+      {/* Page Header */}
+      <section className="bg-white border-b border-[#D6DFE9] py-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#194B8A] mb-2">
             Verified Government Resources
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2942] mb-3">
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B2447] mb-2">
             Official Agricultural Portals
           </h1>
-          <p className="text-base text-slate-600">
-            Direct links to verified central and state portals for financial aid, crop advisories, and scheme registration.
+          <p className="text-base text-slate-600 max-w-2xl">
+            Direct links to verified central and state government portals for financial aid, crop advisories, and scheme registration.
           </p>
         </div>
       </section>
 
       {/* Resource Directory Grid */}
-      <section className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-12">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CONTACTS.map((contact) => {
             const ContactIcon = contact.Icon;
             return (
@@ -83,27 +81,27 @@ const Contact = () => {
                 href={contact.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all duration-200 hover:-translate-y-0.5"
+                className="group flex flex-col p-6 gov-card hover:border-[#194B8A] hover:shadow-[0_3px_10px_rgba(11,36,71,0.07)] transition-all duration-150"
               >
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200/80 text-blue-700 flex items-center justify-center flex-shrink-0">
-                    <ContactIcon className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-md bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
+                    <ContactIcon className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">
                     {contact.badge}
                   </span>
                 </div>
 
-                <h3 className="font-bold text-base text-[#0F2942] group-hover:text-blue-700 transition-colors mb-2">
+                <h3 className="font-bold text-base text-[#0B2447] group-hover:text-[#194B8A] transition-colors mb-2">
                   {contact.name}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-1">
                   {contact.desc}
                 </p>
 
-                <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-700">
+                <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-[#194B8A]">
                   <span className="truncate">{contact.domain}</span>
-                  <ArrowTopRightOnSquareIcon className="w-4 h-4 flex-shrink-0 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowTopRightOnSquareIcon className="w-4 h-4 flex-shrink-0 ml-2" />
                 </div>
               </a>
             );
