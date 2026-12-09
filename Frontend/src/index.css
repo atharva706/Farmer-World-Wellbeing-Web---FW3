@@ -8,19 +8,22 @@
 }
 
 :root {
-  --gov-navy: #0B2447;
-  --gov-navy-dark: #071933;
-  --gov-blue: #194B8A;
-  --gov-blue-hover: #12386B;
-  --gov-blue-soft: #EDF3FA;
-  --gov-blue-border: #C7D8ED;
-  --gov-canvas: #F4F6F9;
+  --gov-navy: #143627;
+  --gov-navy-dark: #0D251A;
+  --gov-blue: #1B5E3A;
+  --gov-blue-hover: #14472C;
+  --gov-blue-soft: #EEF6F0;
+  --gov-blue-border: #C3DEC9;
+  --gov-amber: #B45309;
+  --gov-amber-soft: #FEF6E6;
+  --gov-canvas: #FAF8F3;
+  --gov-linen: #F2EFE7;
   --gov-surface: #FFFFFF;
-  --gov-surface-alt: #F8FAFC;
-  --gov-border: #D6DFE9;
-  --gov-text: #0F1F33;
-  --gov-text-muted: #475569;
-  --gov-green: #166534;
+  --gov-surface-alt: #F7F5EE;
+  --gov-border: #E3DED3;
+  --gov-text: #18241D;
+  --gov-text-muted: #4D5E53;
+  --gov-green: #1B5E3A;
 }
 
 @layer base {
@@ -73,7 +76,7 @@
   letter-spacing: -0.025em;
 }
 
-/* Restrained civic surface canvas & architectural textures */
+/* Grounded paper, earth & harvest surface treatments */
 .bg-trust-canvas {
   background-color: var(--gov-canvas);
 }
@@ -81,56 +84,52 @@
 .gov-hero-surface {
   background-color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 88% 12%, rgba(25, 75, 138, 0.065) 0%, transparent 48%),
-    radial-gradient(circle at 8% 92%, rgba(22, 101, 52, 0.04) 0%, transparent 42%),
-    linear-gradient(to right, rgba(214, 223, 233, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 223, 233, 0.25) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    radial-gradient(ellipse 70% 60% at 92% 8%, rgba(27, 94, 58, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 6% 94%, rgba(180, 83, 9, 0.055) 0%, transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
 }
 
 .gov-page-header {
   background-color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 92% 18%, rgba(25, 75, 138, 0.06) 0%, transparent 45%),
-    linear-gradient(180deg, #FFFFFF 0%, #F9FBFD 100%);
+    radial-gradient(ellipse 55% 65% at 92% 10%, rgba(27, 94, 58, 0.055) 0%, transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
   border-bottom: 1px solid var(--gov-border);
 }
 
 .gov-navy-mesh {
-  background-color: var(--gov-navy);
+  background-color: #143627;
   background-image:
-    radial-gradient(circle at 18% 15%, rgba(147, 188, 238, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(25, 75, 138, 0.35) 0%, transparent 50%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(circle at 14% 20%, rgba(180, 83, 9, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 86% 82%, rgba(34, 120, 74, 0.25) 0%, transparent 52%),
+    linear-gradient(160deg, #112E21 0%, #143627 55%, #18412F 100%);
 }
 
-/* Standardized Government Portal Components */
+/* Standardized Portal Components */
 .gov-card {
   background-color: var(--gov-surface);
   border: 1px solid var(--gov-border);
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
   box-shadow:
-    0 1px 2px rgba(11, 36, 71, 0.04),
-    0 4px 12px -4px rgba(11, 36, 71, 0.03);
+    0 1px 2px rgba(20, 54, 39, 0.04),
+    0 4px 12px -4px rgba(20, 54, 39, 0.04);
 }
 
 .gov-card-interactive {
   background-color: var(--gov-surface);
   border: 1px solid var(--gov-border);
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
   box-shadow:
-    0 1px 2px rgba(11, 36, 71, 0.04),
-    0 4px 12px -4px rgba(11, 36, 71, 0.03);
+    0 1px 2px rgba(20, 54, 39, 0.04),
+    0 4px 12px -4px rgba(20, 54, 39, 0.04);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .gov-card-interactive:hover {
-  border-color: var(--gov-blue);
+  border-color: #1B5E3A;
   box-shadow:
-    0 8px 20px -6px rgba(11, 36, 71, 0.1),
-    0 2px 6px rgba(25, 75, 138, 0.06);
+    0 10px 24px -8px rgba(20, 54, 39, 0.12),
+    0 2px 6px rgba(20, 54, 39, 0.05);
   transform: translateY(-2px);
 }
 
@@ -142,8 +141,8 @@
 .gov-input {
   width: 100%;
   padding: 0.625rem 0.875rem;
-  border-radius: 0.4375rem;
-  border: 1px solid #CBD5E1;
+  border-radius: 0.5rem;
+  border: 1px solid #CFC9BC;
   background-color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -152,17 +151,17 @@
 }
 
 .gov-input:hover:not(:focus):not(:disabled) {
-  border-color: #94A3B8;
+  border-color: #9A9384;
 }
 
 .gov-input::placeholder {
-  color: #94A3B8;
+  color: #939A91;
 }
 
 .gov-input:focus {
   outline: none;
   border-color: var(--gov-blue);
-  box-shadow: 0 0 0 3px rgba(25, 75, 138, 0.14);
+  box-shadow: 0 0 0 3px rgba(27, 94, 58, 0.14);
 }
 
 .gov-label {
@@ -172,24 +171,24 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.065em;
-  color: #475569;
+  color: #425247;
   margin-bottom: 0.4rem;
 }
 
 .gov-btn-primary {
   background-color: var(--gov-blue);
   color: #FFFFFF;
-  border-radius: 0.4375rem;
+  border-radius: 0.5rem;
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.005em;
-  box-shadow: 0 1px 2px rgba(11, 36, 71, 0.12);
+  box-shadow: 0 1px 3px rgba(20, 54, 39, 0.22);
   transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 
 .gov-btn-primary:hover:not(:disabled) {
   background-color: var(--gov-blue-hover);
-  box-shadow: 0 4px 10px -2px rgba(18, 56, 107, 0.28);
+  box-shadow: 0 4px 12px -2px rgba(20, 54, 39, 0.28);
 }
 
 .gov-btn-primary:active:not(:disabled) {
@@ -205,19 +204,20 @@
 .gov-btn-secondary {
   background-color: #FFFFFF;
   color: var(--gov-navy);
-  border: 1px solid #CBD5E1;
-  border-radius: 0.4375rem;
+  border: 1px solid #CFC9BC;
+  border-radius: 0.5rem;
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.005em;
-  box-shadow: 0 1px 2px rgba(11, 36, 71, 0.04);
+  box-shadow: 0 1px 2px rgba(20, 54, 39, 0.04);
   transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 
 .gov-btn-secondary:hover:not(:disabled) {
-  background-color: #F8FAFC;
+  background-color: #F7F5EE;
   border-color: var(--gov-blue);
-  box-shadow: 0 2px 6px rgba(11, 36, 71, 0.06);
+  color: var(--gov-navy);
+  box-shadow: 0 2px 6px rgba(20, 54, 39, 0.08);
 }
 
 .gov-btn-secondary:active:not(:disabled) {

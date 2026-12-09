@@ -7,6 +7,8 @@ import {
   BuildingLibraryIcon,
   PhoneIcon,
   ArrowRightOnRectangleIcon,
+  ComputerDesktopIcon,
+  ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import logo from "../assets/Images/logo.png";
 
@@ -15,8 +17,6 @@ const SERVICE_LINKS = [
   { label: "Gov Assistance", desc: "Emergency disaster protocols", to: "/gov-assistance" },
   { label: "Assistance Dashboard", desc: "Schemes & financial claims", to: "/assistance-dashboard" },
   { label: "Market Committee", desc: "Elections & fair pricing", to: "/market-commitee" },
-  { label: "Deal Committee", desc: "Transparent livestock trade", to: "/deal-commitee" },
-  { label: "Tech Support", desc: "Village youth helpdesk", to: "/tech-support" },
 ];
 
 const NAV_ITEMS = [
@@ -45,6 +45,8 @@ const AccountMenu = ({
   initials,
   displayName,
   displayEmail,
+  role,
+  onClose,
   onLogout,
   className = "",
 }) => (
@@ -57,33 +59,48 @@ const AccountMenu = ({
       title={displayName}
       className={`w-9 h-9 rounded-full font-display text-xs font-bold flex items-center justify-center transition-all duration-150 cursor-pointer border ${
         isOpen
-          ? "bg-[#194B8A] text-white border-[#194B8A] ring-4 ring-[#EDF3FA]"
-          : "bg-[#0B2447] text-white border-[#0B2447] hover:bg-[#194B8A] hover:border-[#194B8A]"
+          ? "bg-[#1B5E3A] text-white border-[#1B5E3A] ring-4 ring-[#E2EFE6]"
+          : "bg-[#143627] text-white border-[#143627] hover:bg-[#1B5E3A] hover:border-[#1B5E3A]"
       }`}
     >
       {initials}
     </button>
 
     {isOpen && (
-      <div className="absolute right-0 mt-2 w-64 sm:w-68 rounded-lg bg-white border border-[#D6DFE9] shadow-xl z-50 overflow-hidden animate-fadeInUp">
-        <div className="px-4 py-3.5 bg-[#F8FAFC] border-b border-[#D6DFE9] flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#194B8A] text-white font-display font-bold text-sm flex items-center justify-center flex-shrink-0">
+      <div className="absolute right-0 mt-2 w-64 sm:w-68 rounded-xl bg-white border border-[#E3DED3] shadow-xl z-50 overflow-hidden animate-fadeInUp">
+        <div className="px-4 py-3.5 bg-[#F7F5EE] border-b border-[#E3DED3] flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-[#1B5E3A] text-white font-display font-bold text-sm flex items-center justify-center flex-shrink-0">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-sm font-bold text-[#0B2447] truncate">
-              {displayName}
-            </p>
-            <p className="font-mono text-[11px] text-slate-500 truncate mt-0.5">
+            <div className="flex items-center gap-1.5">
+              <p className="font-display text-sm font-bold text-[#143627] truncate">
+                {displayName}
+              </p>
+              <span className="font-mono text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#EEF6F0] text-[#1B5E3A] border border-[#C3DEC9] flex-shrink-0">
+                {role === "admin" ? "Admin" : "Farmer"}
+              </span>
+            </div>
+            <p className="font-mono text-[11px] text-[#4D5E53] truncate mt-0.5">
               {displayEmail}
             </p>
           </div>
         </div>
-        <div className="p-1.5">
+        <div className="p-1.5 space-y-0.5">
+          {role === "admin" && (
+            <Link
+              to="/admin/dashboard"
+              onClick={onClose}
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg font-display text-sm font-semibold text-[#143627] hover:bg-[#EEF6F0] hover:text-[#1B5E3A] transition-colors"
+            >
+              <ShieldCheckIcon className="w-4 h-4 flex-shrink-0" />
+              Admin Dashboard
+            </Link>
+          )}
           <button
             type="button"
             onClick={onLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-md font-display text-sm font-semibold text-[#991B1B] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg font-display text-sm font-semibold text-[#B91C1C] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
           >
             <ArrowRightOnRectangleIcon className="w-4 h-4 flex-shrink-0" />
             Sign Out
@@ -142,25 +159,33 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
   }, []);
 
   const navLinkCls = ({ isActive }) =>
-    `font-display px-3 py-2 rounded-md text-sm font-semibold transition-colors duration-150 ${isActive
-      ? "text-[#194B8A] bg-[#EDF3FA]"
-      : "text-slate-700 hover:text-[#0B2447] hover:bg-slate-100/80"
+    `font-display px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${isActive
+      ? "text-[#1B5E3A] bg-[#EEF6F0]"
+      : "text-[#3B4B41] hover:text-[#143627] hover:bg-[#F7F5EE]"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#D6DFE9] shadow-[0_1px_3px_rgba(11,36,71,0.05)]">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E3DED3] shadow-[0_1px_3px_rgba(20,54,39,0.05)]">
       {/* Official Civic Utility Bar */}
-      <div className="bg-[#0B2447] text-slate-200 border-b border-[#194B8A]">
+      <div className="bg-[#143627] text-stone-100 border-b border-[#1B5E3A]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between text-[11px] sm:text-xs">
           <p className="font-mono tracking-wide truncate flex items-center gap-2 text-[11px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0" />
-            <span>FW3 · Rural Civic &amp; Agricultural Portal</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6EE7B7] flex-shrink-0" />
+            <span>FW3 · Rural Civic &amp; Agricultural Commons</span>
           </p>
-          <div className="hidden sm:flex items-center gap-4 flex-shrink-0 text-slate-300">
+          <div className="hidden sm:flex items-center gap-4 flex-shrink-0 text-stone-200">
+            <Link
+              to="/tech-support"
+              className="inline-flex items-center gap-1.5 font-sans text-stone-200 hover:text-[#FDE68A] transition-colors"
+            >
+              <ComputerDesktopIcon className="w-3.5 h-3.5 text-[#A7F3D0]" />
+              <span>Tech Support Desk</span>
+            </Link>
+            <span className="text-stone-400/40">|</span>
             <span className="inline-flex items-center gap-1.5 font-sans">
-              <PhoneIcon className="w-3.5 h-3.5 text-[#93BCEE]" />
+              <PhoneIcon className="w-3.5 h-3.5 text-[#FCD34D]" />
               Disaster Helpline:{" "}
-              <strong className="font-mono text-white tabular-nums tracking-tight">1078</strong>
+              <strong className="font-mono text-[#FDE68A] tabular-nums tracking-tight">1078</strong>
             </span>
           </div>
         </div>
@@ -170,7 +195,7 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
       <div className="max-w-6xl mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
         {/* Brand Lockup */}
         <Link to="/" className="flex items-center gap-3 flex-shrink-0 group">
-          <div className="flex-shrink-0 rounded-full p-0.5 bg-[#EDF3FA] border border-[#C7D8ED] group-hover:border-[#194B8A] transition-colors">
+          <div className="flex-shrink-0 rounded-full p-0.5 bg-[#EEF6F0] border border-[#C3DEC9] group-hover:border-[#1B5E3A] transition-colors">
             <img
               src={logo}
               alt="FW3 Emblem"
@@ -178,10 +203,10 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
             />
           </div>
           <div className="leading-tight">
-            <span className="font-editorial block text-[17px] font-bold tracking-tight text-[#0B2447] group-hover:text-[#194B8A] transition-colors">
+            <span className="font-editorial block text-[17px] font-bold tracking-tight text-[#143627] group-hover:text-[#1B5E3A] transition-colors">
               FW3 Portal
             </span>
-            <p className="hidden sm:block text-[11px] font-medium text-slate-500">
+            <p className="hidden sm:block text-[11px] font-medium text-[#5A6B60]">
               Farmer World Wellbeing Web
             </p>
           </div>
@@ -200,9 +225,9 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
                 type="button"
                 onClick={() => setServicesOpen((o) => !o)}
                 aria-expanded={servicesOpen}
-                className={`font-display inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold transition-colors duration-150 cursor-pointer ${isServiceActive || servicesOpen
-                    ? "text-[#194B8A] bg-[#EDF3FA]"
-                    : "text-slate-700 hover:text-[#0B2447] hover:bg-slate-100/80"
+                className={`font-display inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 cursor-pointer ${isServiceActive || servicesOpen
+                    ? "text-[#1B5E3A] bg-[#EEF6F0]"
+                    : "text-[#3B4B41] hover:text-[#143627] hover:bg-[#F7F5EE]"
                   }`}
               >
                 Services
@@ -213,10 +238,10 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
               </button>
 
               {servicesOpen && (
-                <div className="absolute left-0 mt-1.5 w-72 rounded-lg bg-white border border-[#D6DFE9] shadow-xl py-1.5 z-50">
-                  <div className="px-3.5 py-2 border-b border-slate-200 mb-1">
-                    <p className="gov-eyebrow text-slate-500">
-                      Citizen &amp; Farmer Services
+                <div className="absolute left-0 mt-1.5 w-72 rounded-xl bg-white border border-[#E3DED3] shadow-xl py-1.5 z-50 animate-fadeInUp">
+                  <div className="px-3.5 py-2 border-b border-[#EFECE4] mb-1">
+                    <p className="gov-eyebrow text-[#1B5E3A]">
+                      4 Core Farmer Services
                     </p>
                   </div>
                   {SERVICE_LINKS.map((item) => (
@@ -224,14 +249,14 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
                       key={item.to}
                       to={item.to}
                       className={({ isActive }) =>
-                        `block px-3.5 py-2 mx-1.5 rounded-md transition-colors duration-150 ${isActive
-                          ? "bg-[#EDF3FA] text-[#194B8A]"
-                          : "text-slate-700 hover:bg-slate-50"
+                        `block px-3.5 py-2 mx-1.5 rounded-lg transition-colors duration-150 ${isActive
+                          ? "bg-[#EEF6F0] text-[#1B5E3A]"
+                          : "text-[#3B4B41] hover:bg-[#F7F5EE]"
                         }`
                       }
                     >
                       <p className="font-display text-sm font-semibold leading-snug">{item.label}</p>
-                      <p className="text-xs text-slate-500">{item.desc}</p>
+                      <p className="text-xs text-[#5A6B60]">{item.desc}</p>
                     </NavLink>
                   ))}
                 </div>
@@ -245,14 +270,23 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
             ))}
           </nav>
 
-          <div className="w-px h-5 bg-[#D6DFE9] mx-2" />
+          <div className="w-px h-5 bg-[#E3DED3] mx-2" />
 
           <Link
-            to="/assistance-dashboard"
+            to={user?.role === "admin" ? "/admin/dashboard" : "/assistance-dashboard"}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 gov-btn-primary text-sm"
           >
-            <BuildingLibraryIcon className="w-4 h-4" />
-            Schemes &amp; Claims
+            {user?.role === "admin" ? (
+              <>
+                <ShieldCheckIcon className="w-4 h-4" />
+                Admin Console
+              </>
+            ) : (
+              <>
+                <BuildingLibraryIcon className="w-4 h-4" />
+                Schemes &amp; Claims
+              </>
+            )}
           </Link>
 
           {isAuthenticated ? (
@@ -266,6 +300,8 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
               initials={initials}
               displayName={displayName}
               displayEmail={displayEmail}
+              role={user?.role}
+              onClose={() => setProfileOpen(false)}
               onLogout={() => {
                 setProfileOpen(false);
                 onLogout();
@@ -273,12 +309,20 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
               className="ml-1.5"
             />
           ) : (
-            <Link
-              to="/signup"
-              className="inline-flex items-center gap-1.5 px-3 py-2 ml-1 gov-btn-secondary text-sm text-slate-700"
-            >
-              Sign Up
-            </Link>
+            <div className="flex items-center gap-1.5 ml-1">
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-display text-sm font-semibold text-[#143627] hover:bg-[#F7F5EE] transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                className="inline-flex items-center gap-1.5 px-3 py-2 gov-btn-secondary text-sm text-slate-700"
+              >
+                Sign Up
+              </Link>
+            </div>
           )}
         </div>
 
@@ -295,6 +339,8 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
               initials={initials}
               displayName={displayName}
               displayEmail={displayEmail}
+              role={user?.role}
+              onClose={() => setProfileOpen(false)}
               onLogout={() => {
                 setProfileOpen(false);
                 onLogout();
@@ -309,7 +355,7 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
               setMobileOpen((o) => !o);
               setProfileOpen(false);
             }}
-            className="w-9 h-9 flex items-center justify-center rounded-md border border-[#D6DFE9] text-[#0B2447] hover:bg-slate-100 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#DCE4DC] text-[#0F3D2E] hover:bg-[#F4F7F4] transition-colors"
           >
             {mobileOpen ? (
               <XMarkIcon className="h-5 w-5" />
@@ -322,16 +368,16 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#D6DFE9] bg-white px-4 py-3 space-y-1 shadow-md">
+        <div className="md:hidden border-t border-[#DCE4DC] bg-white px-4 py-3 space-y-1 shadow-md">
           {NAV_ITEMS.map(({ label, to }) => (
             <NavLink
               key={to}
               to={to}
               end={to === "/"}
               className={({ isActive }) =>
-                `block px-3 py-2 rounded-md text-sm font-semibold ${isActive
-                  ? "bg-[#EDF3FA] text-[#194B8A]"
-                  : "text-slate-700 hover:bg-slate-50"
+                `block px-3 py-2 rounded-lg text-sm font-semibold ${isActive
+                  ? "bg-[#ECFDF5] text-[#15803D]"
+                  : "text-[#374B40] hover:bg-[#F4F7F4]"
                 }`
               }
             >
@@ -339,8 +385,8 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
             </NavLink>
           ))}
 
-          <div className="pt-2 pb-1 px-3 border-t border-slate-100 mt-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="pt-2 pb-1 px-3 border-t border-[#E7ECE7] mt-2">
+            <p className="gov-eyebrow text-[#5A6D62]">
               Services
             </p>
           </div>
@@ -349,9 +395,9 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `block px-3 py-2 rounded-md text-sm font-medium ${isActive
-                  ? "bg-[#EDF3FA] text-[#194B8A] font-semibold"
-                  : "text-slate-600 hover:bg-slate-50"
+                `block px-3 py-2 rounded-lg text-sm font-medium ${isActive
+                  ? "bg-[#ECFDF5] text-[#15803D] font-semibold"
+                  : "text-[#4A5D52] hover:bg-[#F4F7F4]"
                 }`
               }
             >
@@ -359,29 +405,63 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
             </NavLink>
           ))}
 
-          <div className="pt-3 mt-2 border-t border-[#D6DFE9] flex items-center gap-2">
+          <div className="pt-2 pb-1 px-3 border-t border-[#E7ECE7] mt-2">
+            <p className="gov-eyebrow text-[#5A6D62]">
+              Platform Utility
+            </p>
+          </div>
+          <NavLink
+            to="/tech-support"
+            className={({ isActive }) =>
+              `block px-3 py-2 rounded-lg text-sm font-medium ${isActive
+                ? "bg-[#ECFDF5] text-[#15803D] font-semibold"
+                : "text-[#4A5D52] hover:bg-[#F4F7F4]"
+              }`
+            }
+          >
+            Tech Support &amp; Adoption Desk
+          </NavLink>
+
+          <div className="pt-3 mt-2 border-t border-[#DCE4DC] flex items-center gap-2">
             <Link
-              to="/assistance-dashboard"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold bg-[#194B8A] text-white"
+              to={user?.role === "admin" ? "/admin/dashboard" : "/assistance-dashboard"}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 gov-btn-primary text-sm"
             >
-              <BuildingLibraryIcon className="w-4 h-4" />
-              Schemes &amp; Claims
+              {user?.role === "admin" ? (
+                <>
+                  <ShieldCheckIcon className="w-4 h-4" />
+                  Admin Console
+                </>
+              ) : (
+                <>
+                  <BuildingLibraryIcon className="w-4 h-4" />
+                  Schemes &amp; Claims
+                </>
+              )}
             </Link>
             {isAuthenticated ? (
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold border border-[#CBD5E1] text-slate-700 bg-white hover:bg-slate-50"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold border border-[#FECACA] text-[#B91C1C] bg-[#FEF2F2] hover:bg-[#FEE2E2]"
               >
                 Sign Out
               </button>
             ) : (
-              <Link
-                to="/signup"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold border border-[#CBD5E1] text-slate-700 bg-white hover:bg-slate-50"
-              >
-                Sign Up
-              </Link>
+              <div className="flex items-center gap-1.5">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm font-display font-semibold text-[#143627] border border-[#DCE4DC] hover:bg-[#F4F7F4]"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/signup"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 gov-btn-secondary text-sm"
+                >
+                  Sign Up
+                </Link>
+              </div>
             )}
           </div>
         </div>

@@ -61,13 +61,13 @@ const GovAssistance = () => {
       <section className="gov-page-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <p className="gov-eyebrow text-[#991B1B] mb-2">
+            <p className="gov-eyebrow text-[#B91C1C] mb-2">
               Emergency &amp; Relief Module
             </p>
-            <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0B2447] mb-2">
+            <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0F3D2E] mb-2">
               Government Assistance
             </h1>
-            <p className="text-base text-slate-600 max-w-xl">
+            <p className="text-base text-[#4A5D52] max-w-xl">
               Activate verified disaster response protocols and connect directly with state relief authorities and welfare schemes.
             </p>
           </div>
@@ -87,8 +87,8 @@ const GovAssistance = () => {
           {/* Emergency Form (3/5) */}
           <div className="lg:col-span-3">
             <div className="gov-card overflow-hidden">
-              <div className="bg-[#8C1D18] px-6 py-4 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-md bg-white/15 flex items-center justify-center flex-shrink-0">
+              <div className="bg-gradient-to-r from-[#991B1B] to-[#B91C1C] px-6 py-4 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0">
                   <ShieldExclamationIcon className="h-5 w-5 text-white" />
                 </div>
                 <div>
@@ -123,10 +123,10 @@ const GovAssistance = () => {
                           key={d}
                           type="button"
                           onClick={() => setDisasterType(d)}
-                          className={`py-2.5 px-3 rounded-md border text-sm font-semibold transition-colors cursor-pointer ${
+                          className={`py-2.5 px-3 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${
                             disasterType === d
-                              ? "bg-[#8C1D18] border-[#8C1D18] text-white"
-                              : "bg-[#F8FAFC] border-[#D6DFE9] text-slate-700 hover:border-slate-400 hover:bg-white"
+                              ? "bg-[#991B1B] border-[#991B1B] text-white shadow-xs"
+                              : "bg-[#F4F7F4] border-[#DCE4DC] text-[#374B40] hover:border-[#8CA396] hover:bg-white"
                           }`}
                         >
                           {d}
@@ -143,10 +143,10 @@ const GovAssistance = () => {
                           key={value}
                           type="button"
                           onClick={() => setSeverity(value)}
-                          className={`py-2 rounded-md border text-sm font-semibold transition-colors cursor-pointer ${
+                          className={`py-2 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${
                             severity === value
                               ? activeCls
-                              : "bg-[#F8FAFC] border-[#D6DFE9] text-slate-600 hover:border-slate-400 hover:bg-white"
+                              : "bg-[#F4F7F4] border-[#DCE4DC] text-[#4A5D52] hover:border-[#8CA396] hover:bg-white"
                           }`}
                         >
                           {value}
@@ -158,7 +158,7 @@ const GovAssistance = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 rounded-md font-bold text-sm uppercase tracking-wider bg-[#8C1D18] text-white hover:bg-[#701612] transition-colors disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 rounded-lg font-display font-bold text-sm uppercase tracking-wider bg-gradient-to-r from-[#991B1B] to-[#B91C1C] text-white hover:brightness-110 transition-all shadow-sm disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {loading ? (
                       <>
@@ -227,7 +227,7 @@ const GovAssistance = () => {
           {/* Right Sidebar (2/5) */}
           <div className="lg:col-span-2 space-y-6">
             <div className="gov-card p-6">
-              <p className="gov-eyebrow text-[#194B8A] mb-4 pb-2 border-b border-slate-200">
+              <p className="gov-eyebrow text-[#15803D] mb-4 pb-2 border-b border-[#E2E8E2]">
                 Dispatch Workflow
               </p>
               <ol className="space-y-3.5">
@@ -238,35 +238,35 @@ const GovAssistance = () => {
                   "District relief assessment and fund disbursal begins",
                 ].map((text, i) => (
                   <li key={text} className="flex items-start gap-3">
-                    <span className="font-mono w-6 h-6 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] flex-shrink-0 flex items-center justify-center text-xs font-bold">
+                    <span className="font-mono w-6 h-6 rounded-full bg-[#ECFDF5] text-[#15803D] border border-[#A7F3D0] flex-shrink-0 flex items-center justify-center text-xs font-bold">
                       {i + 1}
                     </span>
-                    <span className="text-sm text-slate-600">{text}</span>
+                    <span className="text-sm text-[#4A5D52]">{text}</span>
                   </li>
                 ))}
               </ol>
             </div>
 
-            <div className="gov-card border-t-4 border-t-[#194B8A] p-6">
+            <div className="gov-card border-t-4 border-t-[#15803D] p-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-9 h-9 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#15803D] flex items-center justify-center">
                   <BuildingLibraryIcon className="h-5 w-5" />
                 </div>
-                <h3 className="font-display font-bold text-base text-[#0B2447]">
+                <h3 className="font-display font-bold text-base text-[#0F3D2E]">
                   Assistance Dashboard
                 </h3>
               </div>
-              <p className="text-sm text-slate-600 mb-4">
+              <p className="text-sm text-[#4A5D52] mb-4">
                 Browse active government schemes, file financial relief claims, and monitor application status.
               </p>
-              <ul className="space-y-2 text-sm text-slate-700 mb-5">
+              <ul className="space-y-2 text-sm text-[#374B40] mb-5">
                 {[
                   "Kisan Samman Nidhi",
                   "Crop Insurance Subsidy",
                   "Flood Relief Fund",
                 ].map((s) => (
                   <li key={s} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#194B8A] flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] flex-shrink-0" />
                     {s}
                   </li>
                 ))}
@@ -281,23 +281,23 @@ const GovAssistance = () => {
               </button>
             </div>
 
-            <div className="rounded-lg bg-[#F8FAFC] border border-[#D6DFE9] p-5">
-              <p className="gov-eyebrow text-[#0B2447] mb-3 flex items-center gap-1.5">
-                <PhoneIcon className="w-4 h-4 text-[#991B1B]" />
+            <div className="rounded-xl bg-[#FEF3C7]/60 border border-[#FDE68A] p-5">
+              <p className="gov-eyebrow text-[#92400E] mb-3 flex items-center gap-1.5">
+                <PhoneIcon className="w-4 h-4 text-[#B91C1C]" />
                 Verified Helplines
               </p>
-              <div className="space-y-2 text-sm text-slate-700">
+              <div className="space-y-2 text-sm text-[#78350F]">
                 <div className="flex justify-between">
                   <span>National Disaster</span>
-                  <span className="font-mono font-bold text-[#0B2447] tabular-nums">1078</span>
+                  <span className="font-mono font-bold text-[#92400E] tabular-nums">1078</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Flood Helpline</span>
-                  <span className="font-mono font-bold text-[#0B2447] tabular-nums">1800-180-5766</span>
+                  <span className="font-mono font-bold text-[#92400E] tabular-nums">1800-180-5766</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Police Control</span>
-                  <span className="font-mono font-bold text-[#0B2447] tabular-nums">100</span>
+                  <span className="font-mono font-bold text-[#92400E] tabular-nums">100</span>
                 </div>
               </div>
             </div>

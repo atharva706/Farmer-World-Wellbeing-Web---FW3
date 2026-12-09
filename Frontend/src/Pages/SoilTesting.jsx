@@ -118,13 +118,13 @@ const SoilTesting = () => {
       {/* Page Header */}
       <section className="gov-page-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="gov-eyebrow text-[#194B8A] mb-2">
+          <p className="gov-eyebrow text-[#15803D] mb-2">
             Field Diagnostics
           </p>
-          <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0B2447] mb-2">
+          <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0F3D2E] mb-2">
             Soil Testing Appointment
           </h1>
-          <p className="text-base text-slate-600 max-w-2xl">
+          <p className="text-base text-[#4A5D52] max-w-2xl">
             Schedule a certified agricultural officer to inspect soil health, measure nutrient balance, and recommend sustainable crop plans.
           </p>
         </div>
@@ -134,8 +134,8 @@ const SoilTesting = () => {
         {/* Left Sidebar */}
         <div className="space-y-6">
           {/* Step Tracker */}
-          <div className="gov-card p-6">
-            <p className="gov-eyebrow text-slate-500 mb-4 pb-2 border-b border-slate-200">
+          <div className="gov-card p-6 border-t-4 border-t-[#15803D]">
+            <p className="gov-eyebrow text-[#5A6D62] mb-4 pb-2 border-b border-[#E2E8E2]">
               Application Steps
             </p>
             <ol className="space-y-3.5">
@@ -144,10 +144,10 @@ const SoilTesting = () => {
                   <span
                     className={`font-mono w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 transition-colors ${
                       i < step
-                        ? "bg-[#166534] text-white"
+                        ? "bg-[#15803D] text-white"
                         : i === step
-                          ? "bg-[#194B8A] text-white ring-4 ring-[#EDF3FA]"
-                          : "bg-slate-100 text-slate-500 border border-slate-200"
+                          ? "bg-[#0F766E] text-white ring-4 ring-[#CCFBF1]"
+                          : "bg-[#F4F7F4] text-[#5A6D62] border border-[#DCE4DC]"
                     }`}
                   >
                     {i < step ? <CheckIcon className="w-4 h-4" /> : i + 1}
@@ -155,9 +155,9 @@ const SoilTesting = () => {
                   <span
                     className={`font-display text-sm ${
                       i === step
-                        ? "text-[#0B2447] font-semibold"
+                        ? "text-[#0F3D2E] font-semibold"
                         : i < step
-                          ? "text-slate-700 font-medium"
+                          ? "text-[#374B40] font-medium"
                           : "text-slate-400 font-medium"
                     }`}
                   >
@@ -170,11 +170,11 @@ const SoilTesting = () => {
 
           {/* Why Soil Test */}
           <div className="gov-card p-6">
-            <p className="gov-eyebrow text-[#194B8A] mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+            <p className="gov-eyebrow text-[#15803D] mb-4 pb-2 border-b border-[#E2E8E2] flex items-center gap-2">
               <ClipboardDocumentCheckIcon className="w-4 h-4" />
               Benefits of Testing
             </p>
-            <ul className="space-y-3 text-sm text-slate-600">
+            <ul className="space-y-3 text-sm text-[#4A5D52]">
               {[
                 "Identify pH and micronutrient imbalances",
                 "Receive precise fertilizer dosage guidance",
@@ -182,7 +182,7 @@ const SoilTesting = () => {
                 "Verified analysis by certified govt officers",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircleIcon className="w-4 h-4 text-[#166534] flex-shrink-0 mt-0.5" />
+                  <CheckCircleIcon className="w-4 h-4 text-[#16A34A] flex-shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -191,7 +191,7 @@ const SoilTesting = () => {
 
           {/* Officers List */}
           <div className="gov-card p-6">
-            <p className="gov-eyebrow text-[#194B8A] mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+            <p className="gov-eyebrow text-[#0F766E] mb-4 pb-2 border-b border-[#E2E8E2] flex items-center gap-2">
               <UserIcon className="w-4 h-4" />
               Assigned Field Officers
             </p>
@@ -199,13 +199,13 @@ const SoilTesting = () => {
               {officers.map((o) => (
                 <li key={o.name} className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="font-display text-sm font-semibold text-[#0B2447]">{o.name}</p>
-                    <p className="text-xs text-slate-500">{o.title}</p>
+                    <p className="font-display text-sm font-semibold text-[#0F3D2E]">{o.name}</p>
+                    <p className="text-xs text-[#5A6D62]">{o.title}</p>
                   </div>
                   <span
                     className={`font-mono text-[10.5px] px-2.5 py-0.5 rounded-full font-semibold border ${
                       o.available
-                        ? "bg-[#F0FDF4] text-[#166534] border-[#BBF7D0]"
+                        ? "bg-[#ECFDF5] text-[#15803D] border-[#A7F3D0]"
                         : "bg-slate-100 text-slate-500 border-slate-200"
                     }`}
                   >
@@ -220,23 +220,23 @@ const SoilTesting = () => {
         {/* Right Form Panel */}
         <div className="lg:col-span-2">
           {confirmation ? (
-            <div className="gov-card border-t-4 border-t-[#166534] p-8">
+            <div className="gov-card border-t-4 border-t-[#16A34A] p-8">
               <div className="text-center mb-6">
-                <div className="w-12 h-12 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center mx-auto mb-3">
-                  <CheckCircleIcon className="w-7 h-7 text-[#166534]" />
+                <div className="w-12 h-12 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center mx-auto mb-3">
+                  <CheckCircleIcon className="w-7 h-7 text-[#15803D]" />
                 </div>
-                <h2 className="text-2xl font-bold text-[#0B2447]">
+                <h2 className="font-display text-2xl font-bold text-[#0F3D2E]">
                   Appointment Confirmed
                 </h2>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-[#4A5D52] mt-1">
                   Booking Reference:{" "}
-                  <span className="font-mono font-bold text-[#194B8A]">
+                  <span className="font-mono font-bold text-[#15803D]">
                     {confirmation.appointmentId}
                   </span>
                 </p>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 text-sm rounded-md bg-[#F8FAFC] border border-[#D6DFE9] p-5">
+              <div className="grid sm:grid-cols-2 gap-4 text-sm rounded-lg bg-[#F4F7F4] border border-[#DCE4DC] p-5">
                 {[
                   ["Farmer", confirmation.farmerName],
                   ["Assigned Officer", confirmation.officer],
@@ -246,10 +246,10 @@ const SoilTesting = () => {
                   ["Contact Phone", confirmation.farmerPhone],
                 ].map(([k, v]) => (
                   <div key={k}>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5A6D62]">
                       {k}
                     </p>
-                    <p className="font-semibold text-[#0B2447] mt-0.5">{v}</p>
+                    <p className="font-semibold text-[#0F3D2E] mt-0.5">{v}</p>
                   </div>
                 ))}
               </div>
@@ -266,19 +266,19 @@ const SoilTesting = () => {
             <form onSubmit={handleBooking}>
               <div className="gov-card overflow-hidden">
                 {/* Progress Bar */}
-                <div className="h-1.5 bg-slate-100">
+                <div className="h-1.5 bg-[#E6ECE6]">
                   <div
-                    className="h-full bg-[#194B8A] transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-[#15803D] to-[#0D9488] transition-all duration-300"
                     style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
                   />
                 </div>
 
                 <div className="p-6 sm:p-8">
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
-                    <h2 className="font-display text-lg font-bold text-[#0B2447]">
+                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#E2E8E2]">
+                    <h2 className="font-display text-lg font-bold text-[#0F3D2E]">
                       Step {step + 1} of {STEPS.length} — {STEPS[step]}
                     </h2>
-                    <span className="font-mono text-xs font-semibold text-slate-500">
+                    <span className="font-mono text-xs font-semibold text-[#15803D]">
                       {Math.round(((step + 1) / STEPS.length) * 100)}% Complete
                     </span>
                   </div>
@@ -379,10 +379,10 @@ const SoilTesting = () => {
                             .map((o) => (
                               <label
                                 key={o.name}
-                                className={`flex items-center gap-3 p-3.5 rounded-md border cursor-pointer transition-all duration-150 ${
+                                className={`flex items-center gap-3 p-3.5 rounded-lg border cursor-pointer transition-all duration-150 ${
                                   officer === o.name
-                                    ? "border-[#194B8A] bg-[#EDF3FA] ring-1 ring-[#194B8A]"
-                                    : "border-[#D6DFE9] hover:border-slate-400 bg-white"
+                                    ? "border-[#15803D] bg-[#ECFDF5] ring-1 ring-[#15803D]"
+                                    : "border-[#DCE4DC] hover:border-[#8CA396] bg-white"
                                 }`}
                               >
                                 <input
@@ -400,17 +400,17 @@ const SoilTesting = () => {
                                 <div
                                   className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${
                                     officer === o.name
-                                      ? "bg-[#194B8A] text-white"
-                                      : "bg-slate-100 text-slate-700"
+                                      ? "bg-[#15803D] text-white"
+                                      : "bg-[#F4F7F4] text-[#374B40]"
                                   }`}
                                 >
                                   {o.name.charAt(0)}
                                 </div>
                                 <div>
-                                  <p className="text-sm font-semibold text-[#0B2447] leading-tight">
+                                  <p className="text-sm font-semibold text-[#0F3D2E] leading-tight">
                                     {o.name}
                                   </p>
-                                  <p className="text-xs text-slate-500">{o.title}</p>
+                                  <p className="text-xs text-[#5A6D62]">{o.title}</p>
                                 </div>
                               </label>
                             ))}
@@ -472,8 +472,8 @@ const SoilTesting = () => {
                   {/* Step 3 */}
                   {step === 3 && (
                     <div className="space-y-4">
-                      <div className="rounded-md p-5 bg-[#F8FAFC] border border-[#D6DFE9]">
-                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">
+                      <div className="rounded-lg p-5 bg-[#F4F7F4] border border-[#DCE4DC]">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#5A6D62] mb-4">
                           Review Appointment Details
                         </p>
                         <div className="grid sm:grid-cols-2 gap-3.5 text-sm">
@@ -489,10 +489,10 @@ const SoilTesting = () => {
                             ["Pincode", pincode],
                           ].map(([k, v]) => (
                             <div key={k}>
-                              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                              <p className="text-xs font-semibold uppercase tracking-wide text-[#5A6D62]">
                                 {k}
                               </p>
-                              <p className="font-semibold text-[#0B2447] mt-0.5 truncate">
+                              <p className="font-semibold text-[#0F3D2E] mt-0.5 truncate">
                                 {v}
                               </p>
                             </div>

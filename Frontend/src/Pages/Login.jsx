@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   EyeIcon,
   EyeSlashIcon,
@@ -7,14 +7,42 @@ import {
   ArrowRightIcon,
 } from "@heroicons/react/24/outline";
 import api from "../axios/api";
+import { useAuth } from "../context/AuthContext";
 import logo from "../assets/Images/logo.png";
+
+const PORTAL_MODES = [
+  {
+    id: "farmer",
+    label: "Farmer Portal",
+    badge: "Citizen Sign In",
+    subtitle:
+      "Enter your registered email and password to access your FW3 farmer account.",
+  },
+  {
+    id: "admin",
+    label: "Admin Portal",
+    badge: "Administrator Sign In",
+    subtitle:
+      "Sign in with your administrator credentials to manage regional operations.",
+  },
+];
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { loginSession } = useAuth();
+  const [portal, setPortal] = useState("farmer");
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const activeMode = PORTAL_MODES.find((m) => m.id === portal) || PORTAL_MODES[0];
+
+  const handlePortalSwitch = (modeId) => {
+    setPortal(modeId);
+    setError("");
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -27,19 +55,30 @@ const Login = () => {
     setLoading(true);
     setError("");
 
+    const isAdmin = portal === "admin";
+    const endpoint = isAdmin ? "/loginAdmin" : "/login";
+
     try {
       const payload = {
         email: formData.email.trim(),
         password: formData.password,
       };
-      const res = await api.post("/login", payload);
+      const res = await api.post(endpoint, payload);
 
       if (res.data?.success) {
-        localStorage.setItem("token", res.data.token);
-        if (res.data.user) {
-          localStorage.setItem("user", JSON.stringify(res.data.user));
+        if (isAdmin) {
+          loginSession({ user: res.data.admin });
+          const redirectTo = location.state?.from?.pathname?.startsWith("/admin")
+            ? location.state.from.pathname
+            : "/admin/dashboard";
+          navigate(redirectTo, { replace: true });
+        } else {
+          loginSession({ user: res.data.user, token: res.data.token });
+          const fromPath = location.state?.from?.pathname;
+          const redirectTo =
+            fromPath && !fromPath.startsWith("/admin") ? fromPath : "/";
+          navigate(redirectTo, { replace: true });
         }
-        navigate("/", { replace: true });
       } else {
         setError(res.data?.message || "Invalid email or password.");
       }
@@ -54,22 +93,22 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#F4F6F9]">
-      {/* Left Brand Panel — Institutional Navy */}
-      <section className="gov-navy-mesh border-b-4 lg:border-b-0 lg:border-r-4 border-[#194B8A] flex items-center px-8 py-14 sm:px-14 lg:px-20">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#FAF8F3]">
+      {/* Left Brand Panel — Deep Forest Earth */}
+      <section className="gov-navy-mesh border-b-4 lg:border-b-0 lg:border-r-4 border-[#B45309] flex items-center px-8 py-14 sm:px-14 lg:px-20">
         <div className="max-w-md">
           <div className="flex items-center gap-3 mb-7">
             <img
               src={logo}
               alt="FW3 Emblem"
-              className="h-11 w-11 rounded-full object-cover ring-2 ring-white/25"
+              className="h-11 w-11 rounded-full object-cover ring-2 ring-[#C3DEC9]/45"
             />
             <div>
-              <span className="font-mono block text-xs font-bold tracking-widest uppercase text-[#93BCEE]">
+              <span className="font-mono block text-xs font-bold tracking-widest uppercase text-[#FCD34D]">
                 FW3 Portal
               </span>
-              <span className="block text-xs text-slate-300">
-                Rural Civic &amp; Agricultural Initiative
+              <span className="block text-xs text-stone-300">
+                Rural Civic &amp; Agricultural Commons
               </span>
             </div>
           </div>
@@ -77,17 +116,17 @@ const Login = () => {
           <h1 className="font-editorial text-3xl sm:text-[42px] font-semibold text-white leading-[1.15] tracking-tight">
             Farmer World
             <br />
-            <span className="italic text-[#93BCEE]">Wellbeing Web</span>
+            <span className="italic text-[#A7F3D0]">Wellbeing Web</span>
           </h1>
-          <p className="mt-5 text-[15px] sm:text-base text-slate-300 leading-relaxed">
-            Sign in to manage soil diagnostics, government welfare claims,
-            village committee participation, and agricultural operations.
+          <p className="mt-5 text-[15px] sm:text-base text-stone-200/90 leading-relaxed">
+            Sign in to book certified soil inspections, file welfare relief claims,
+            participate in Market Committee elections, and reach emergency authorities.
           </p>
 
-          <div className="mt-8 pt-6 border-t border-[#1E3F6E] flex items-center gap-2 text-xs font-medium text-slate-300">
-            <ShieldCheckIcon className="w-4 h-4 text-[#93BCEE] flex-shrink-0" />
+          <div className="mt-8 pt-6 border-t border-[#23523B] flex items-center gap-2 text-xs font-medium text-stone-300">
+            <ShieldCheckIcon className="w-4 h-4 text-[#FCD34D] flex-shrink-0" />
             <span>
-              Official Village Digital Infrastructure · Transparent &amp; Farmer-First
+              Village Digital Commons · Transparent &amp; Farmer-First
             </span>
           </div>
         </div>
@@ -96,18 +135,44 @@ const Login = () => {
       {/* Right Login Panel */}
       <section className="bg-white flex items-center justify-center px-6 py-12 sm:px-12">
         <div className="w-full max-w-[420px] animate-fadeInUp">
-          <span className="font-mono inline-block text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] mb-3">
-            Portal Sign In
+          <span className="font-mono inline-block text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EEF6F0] text-[#1B5E3A] border border-[#C3DEC9] mb-3">
+            {activeMode.badge}
           </span>
 
-          <h2 className="font-editorial text-2xl sm:text-[30px] font-semibold text-[#0B2447] tracking-tight">
+          <h2 className="font-editorial text-2xl sm:text-[30px] font-semibold text-[#143627] tracking-tight">
             Welcome Back
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-            Enter your registered email and password to access your FW3 account.
+          <p className="mt-1.5 text-sm text-[#4D5E53] leading-relaxed">
+            {activeMode.subtitle}
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          <div
+            role="tablist"
+            aria-label="Select portal"
+            className="mt-6 grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#F2EFE7] border border-[#E3DED3]"
+          >
+            {PORTAL_MODES.map((mode) => {
+              const selected = portal === mode.id;
+              return (
+                <button
+                  key={mode.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => handlePortalSwitch(mode.id)}
+                  className={`font-display py-2 px-3 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                    selected
+                      ? "bg-[#143627] text-white shadow-xs"
+                      : "text-[#4D5E53] hover:text-[#143627]"
+                  }`}
+                >
+                  {mode.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
               <label htmlFor="login-email" className="gov-label">
                 Email Address
@@ -175,11 +240,11 @@ const Login = () => {
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+          <div className="mt-6 pt-5 border-t border-[#E2E8E2] flex items-center justify-between text-xs text-[#4A5D52]">
             <span>Don&apos;t have an account?</span>
             <Link
               to="/signup"
-              className="font-semibold text-[#194B8A] hover:underline"
+              className="font-display font-semibold text-[#15803D] hover:underline"
             >
               Create an account
             </Link>

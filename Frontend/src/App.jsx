@@ -9,12 +9,12 @@ import SoilTesting from "./Pages/SoilTesting";
 import GovAssistance from "./Pages/GovAssistance";
 import FarmerAssistanceDashboard from "./Pages/FarmerAssistanceDashboard";
 import MarketCommitee from "./Pages/MarketCommitee";
-import DealCommitee from "./Pages/DealCommitee";
 import TechSupport from "./Pages/TechSupport";
 
 import Signup from "./Pages/Signup";
 import Login from "./Pages/Login";
-import ProtectedRoute from "./Components/ProtectedRoute"
+import AdminDashboard from "./Pages/AdminDashboard";
+import ProtectedRoute from "./Components/ProtectedRoute";
 
 function ScrollToTop() {
     const { pathname } = useLocation();
@@ -40,8 +40,8 @@ const App = () => {
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
 
-                {/* Protected Routes */}
-                <Route element={<ProtectedRoute />}>
+                {/* Protected Routes (Farmer & Admin) */}
+                <Route element={<ProtectedRoute allowedRoles={["farmer", "admin"]} />}>
 
                     <Route path="/soil-testing" element={<SoilTesting />} />
                     <Route path="/gov-assistance" element={<GovAssistance />} />
@@ -52,8 +52,12 @@ const App = () => {
                     />
 
                     <Route path="/market-commitee" element={<MarketCommitee />} />
-                    <Route path="/deal-commitee" element={<DealCommitee />} />
                     <Route path="/tech-support" element={<TechSupport />} />
+                </Route>
+
+                {/* Admin-Only Routes */}
+                <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+                    <Route path="/admin/dashboard" element={<AdminDashboard />} />
                 </Route>
 
                 <Route path="*" element={<Navigate to="/" replace />} />

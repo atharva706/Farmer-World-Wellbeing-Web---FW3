@@ -86,36 +86,42 @@ const TechSupport = () => {
       {/* Page Header */}
       <section className="gov-page-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="gov-eyebrow text-[#194B8A] mb-2">
-            Tech Support &amp; Adoption
+          <p className="gov-eyebrow text-[#B45309] mb-2">
+            Platform Utility · Digital Onboarding
           </p>
-          <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#0B2447] mb-2">
+          <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#143627] mb-2">
             Village Tech Adoption Team
           </h1>
-          <p className="text-base text-slate-600 max-w-xl">
+          <p className="text-base text-[#4D5E53] max-w-xl">
             Village youth volunteers guide farmers through FW3 services and relay structured field feedback to the central engineering team.
           </p>
         </div>
       </section>
 
       {/* Stats Strip */}
-      <section className="bg-[#F8FAFC] border-b border-[#D6DFE9]">
+      <section className="bg-[#F2EFE7] border-b border-[#E3DED3]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {TEAM_STATS.map((stat) => {
+          {TEAM_STATS.map((stat, idx) => {
             const StatIcon = stat.Icon;
+            const iconThemes = [
+              "bg-[#FEF6E6] border-[#F6D79A] text-[#B45309]",
+              "bg-[#EEF6F0] border-[#C3DEC9] text-[#1B5E3A]",
+              "bg-sky-50 border-sky-200 text-sky-800",
+              "bg-stone-100 border-stone-300 text-[#143627]",
+            ];
             return (
               <div
                 key={stat.label}
                 className="gov-card p-4 flex items-center gap-3.5"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center flex-shrink-0">
+                <div className={`w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0 ${iconThemes[idx % iconThemes.length]}`}>
                   <StatIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="gov-stat-value font-bold text-lg text-[#0B2447] leading-tight">
+                  <p className="gov-stat-value font-bold text-lg text-[#143627] leading-tight">
                     {stat.val}
                   </p>
-                  <p className="text-xs font-medium text-slate-500">{stat.label}</p>
+                  <p className="text-xs font-medium text-[#5A6B60]">{stat.label}</p>
                 </div>
               </div>
             );
@@ -129,13 +135,13 @@ const TechSupport = () => {
           <div className="space-y-6">
             <div className="gov-card overflow-hidden">
               <div className="gov-panel-header px-6 py-4 flex items-center gap-2.5">
-                <UserGroupIcon className="h-5 w-5 text-[#194B8A]" />
-                <h2 className="font-bold text-lg text-[#0B2447]">
+                <UserGroupIcon className="h-5 w-5 text-[#B45309]" />
+                <h2 className="font-bold text-lg text-[#143627]">
                   Mission &amp; Mandate
                 </h2>
               </div>
               <div className="p-6 space-y-4">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-[#4D5E53]">
                   This transitional support team of trained village youth carries two primary responsibilities:
                 </p>
                 <div className="space-y-3">
@@ -155,12 +161,12 @@ const TechSupport = () => {
                     return (
                       <div
                         key={item.title}
-                        className="rounded-md p-4 bg-[#EDF3FA] border border-[#C7D8ED] flex items-start gap-3"
+                        className="rounded-xl p-4 bg-[#EEF6F0]/80 border border-[#C3DEC9] flex items-start gap-3"
                       >
-                        <ItemIcon className="h-5 w-5 mt-0.5 flex-shrink-0 text-[#194B8A]" />
+                        <ItemIcon className="h-5 w-5 mt-0.5 flex-shrink-0 text-[#1B5E3A]" />
                         <div>
-                          <p className="font-bold text-sm text-[#0B2447]">{item.title}</p>
-                          <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                          <p className="font-bold text-sm text-[#143627]">{item.title}</p>
+                          <p className="text-xs text-[#4D5E53] mt-0.5 leading-relaxed">
                             {item.desc}
                           </p>
                         </div>
@@ -184,7 +190,7 @@ const TechSupport = () => {
             </div>
 
             <div className="gov-card p-6">
-              <p className="gov-eyebrow text-[#194B8A] mb-4 pb-2 border-b border-slate-200">
+              <p className="gov-eyebrow text-[#15803D] mb-4 pb-2 border-b border-[#E2E8E2]">
                 Operational Process
               </p>
               <ol className="space-y-3.5">
@@ -196,10 +202,10 @@ const TechSupport = () => {
                   "Platform refinements deployed back to the community",
                 ].map((text, i) => (
                   <li key={text} className="flex items-center gap-3">
-                    <span className="font-mono w-7 h-7 rounded-full bg-[#EDF3FA] border border-[#C7D8ED] text-[#194B8A] flex items-center justify-center text-xs font-bold flex-shrink-0">
+                    <span className="font-mono w-7 h-7 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#15803D] flex items-center justify-center text-xs font-bold flex-shrink-0">
                       {i + 1}
                     </span>
-                    <span className="text-sm text-slate-600">{text}</span>
+                    <span className="text-sm text-[#4A5D52]">{text}</span>
                   </li>
                 ))}
               </ol>
@@ -207,15 +213,15 @@ const TechSupport = () => {
           </div>
 
           {/* Right Column: Feedback Form */}
-          <div className="gov-card overflow-hidden h-fit">
+          <div className="gov-card overflow-hidden h-fit border-t-4 border-t-[#15803D]">
             <div className="gov-panel-header px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <LightBulbIcon className="h-5 w-5 text-[#194B8A]" />
-                <h2 className="font-bold text-lg text-[#0B2447]">
+                <LightBulbIcon className="h-5 w-5 text-[#D97706]" />
+                <h2 className="font-bold text-lg text-[#0F3D2E]">
                   Submit a Field Report
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[#5A6D62] mt-1">
                 Authorized for Village Tech Adoption Team volunteers
               </p>
             </div>
@@ -264,16 +270,16 @@ const TechSupport = () => {
                     {FEEDBACK_TYPES.map(({ value, desc }) => (
                       <label
                         key={value}
-                        className={`flex items-center gap-3 p-3.5 rounded-md border cursor-pointer transition-all duration-150 ${
+                        className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all duration-150 ${
                           feedbackType === value
-                            ? "border-[#194B8A] bg-[#EDF3FA] ring-1 ring-[#194B8A]"
-                            : "border-[#D6DFE9] hover:border-slate-400 bg-white"
+                            ? "border-[#15803D] bg-[#ECFDF5] ring-1 ring-[#15803D]"
+                            : "border-[#DCE4DC] hover:border-[#8CA396] bg-white"
                         }`}
                       >
                         <div
                           className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                             feedbackType === value
-                              ? "border-[#194B8A] bg-[#194B8A]"
+                              ? "border-[#15803D] bg-[#15803D]"
                               : "border-slate-300"
                           }`}
                         >
@@ -293,10 +299,10 @@ const TechSupport = () => {
                           className="sr-only"
                         />
                         <div>
-                          <p className="text-sm font-semibold text-[#0B2447] leading-tight">
+                          <p className="text-sm font-semibold text-[#0F3D2E] leading-tight">
                             {value}
                           </p>
-                          <p className="text-xs text-slate-500 mt-0.5">{desc}</p>
+                          <p className="text-xs text-[#5A6D62] mt-0.5">{desc}</p>
                         </div>
                       </label>
                     ))}

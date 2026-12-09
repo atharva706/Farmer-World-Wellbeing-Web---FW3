@@ -10,6 +10,7 @@ import {
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import api from "../axios/api";
+import { useAuth } from "../context/AuthContext";
 import logo from "../assets/Images/logo.png";
 
 const PORTALS = [
@@ -43,8 +44,9 @@ const INITIAL_FORM = {
   landInAcres: "",
 };
 
-const Signup = ({ setIsAuthenticated }) => {
+const Signup = () => {
   const navigate = useNavigate();
+  const { loginSession } = useAuth();
   const [selectedPortal, setSelectedPortal] = useState(null);
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [showPassword, setShowPassword] = useState(false);
@@ -76,28 +78,40 @@ const Signup = ({ setIsAuthenticated }) => {
     setLoading(true);
     setError("");
 
-    const payload = {
-      name: formData.name.trim(),
-      email: formData.email.trim(),
-      password: formData.password,
-      location: formData.location.trim(),
-      role: activePortal.id,
-      ...(activePortal.id === "farmer"
-        ? { landInAcres: formData.landInAcres }
-        : {}),
-    };
+    const isAdmin = activePortal.id === "admin";
+    const endpoint = isAdmin ? "/signupAdmin" : "/signup";
+    const payload = isAdmin
+      ? {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          password: formData.password,
+          officeDivision: formData.location.trim(),
+        }
+      : {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          password: formData.password,
+          location: formData.location.trim(),
+          role: "farmer",
+          landInAcres: formData.landInAcres,
+        };
 
     try {
-      const response = await api.post("/signup", payload);
+      const response = await api.post(endpoint, payload);
 
       if (response.data?.success) {
-        localStorage.setItem("token", response.data.token);
-        if (response.data.user) {
-          localStorage.setItem("user", JSON.stringify(response.data.user));
+        if (isAdmin) {
+          loginSession({ user: response.data.admin });
+          setFormData(INITIAL_FORM);
+          navigate("/admin/dashboard", { replace: true });
+        } else {
+          loginSession({
+            user: response.data.user,
+            token: response.data.token,
+          });
+          setFormData(INITIAL_FORM);
+          navigate("/", { replace: true });
         }
-        setIsAuthenticated?.(true);
-        setFormData(INITIAL_FORM);
-        navigate("/", { replace: true });
       } else {
         setError(response.data?.message || "Signup failed. Please try again.");
       }
@@ -112,22 +126,22 @@ const Signup = ({ setIsAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#F4F6F9]">
-      {/* Left Brand Panel — Institutional Navy */}
-      <section className="gov-navy-mesh border-b-4 lg:border-b-0 lg:border-r-4 border-[#194B8A] flex items-center px-8 py-14 sm:px-14 lg:px-20">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#FAF8F3]">
+      {/* Left Brand Panel — Deep Forest Earth */}
+      <section className="gov-navy-mesh border-b-4 lg:border-b-0 lg:border-r-4 border-[#B45309] flex items-center px-8 py-14 sm:px-14 lg:px-20">
         <div className="max-w-md">
           <div className="flex items-center gap-3 mb-7">
             <img
               src={logo}
               alt="FW3 Emblem"
-              className="h-11 w-11 rounded-full object-cover ring-2 ring-white/25"
+              className="h-11 w-11 rounded-full object-cover ring-2 ring-[#C3DEC9]/45"
             />
             <div>
-              <span className="font-mono block text-xs font-bold tracking-widest uppercase text-[#93BCEE]">
+              <span className="font-mono block text-xs font-bold tracking-widest uppercase text-[#FCD34D]">
                 FW3 Portal
               </span>
-              <span className="block text-xs text-slate-300">
-                Rural Civic &amp; Agricultural Initiative
+              <span className="block text-xs text-stone-300">
+                Rural Civic &amp; Agricultural Commons
               </span>
             </div>
           </div>
@@ -135,17 +149,16 @@ const Signup = ({ setIsAuthenticated }) => {
           <h1 className="font-editorial text-3xl sm:text-[42px] font-semibold text-white leading-[1.15] tracking-tight">
             Farmer World
             <br />
-            <span className="italic text-[#93BCEE]">Wellbeing Web</span>
+            <span className="italic text-[#A7F3D0]">Wellbeing Web</span>
           </h1>
-          <p className="mt-5 text-[15px] sm:text-base text-slate-300 leading-relaxed">
+          <p className="mt-5 text-[15px] sm:text-base text-stone-200/90 leading-relaxed">
             Empowering rural communities with certified soil diagnostics,
-            verified government relief, transparent village committees, and
-            dependable agricultural support.
+            rapid disaster relief, welfare claim tracking, and fair village market committees.
           </p>
 
-          <div className="mt-8 pt-6 border-t border-[#1E3F6E] flex items-center gap-2 text-xs font-medium text-slate-300">
-            <ShieldCheckIcon className="w-4 h-4 text-[#93BCEE] flex-shrink-0" />
-            <span>Official Village Digital Infrastructure · Transparent &amp; Farmer-First</span>
+          <div className="mt-8 pt-6 border-t border-[#23523B] flex items-center gap-2 text-xs font-medium text-stone-300">
+            <ShieldCheckIcon className="w-4 h-4 text-[#FCD34D] flex-shrink-0" />
+            <span>Village Digital Commons · Transparent &amp; Farmer-First</span>
           </div>
         </div>
       </section>
@@ -155,13 +168,13 @@ const Signup = ({ setIsAuthenticated }) => {
         <div className="w-full max-w-[420px]">
           {!activePortal ? (
             <div className="animate-fadeInUp">
-              <p className="gov-eyebrow text-[#194B8A] mb-2">
+              <p className="gov-eyebrow text-[#1B5E3A] mb-2">
                 Citizen Access
               </p>
-              <h2 className="font-editorial text-2xl sm:text-[30px] font-semibold text-[#0B2447] tracking-tight">
+              <h2 className="font-editorial text-2xl sm:text-[30px] font-semibold text-[#143627] tracking-tight">
                 Welcome to FW3
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#4D5E53]">
                 Select your portal to create an account and access the system.
               </p>
 
@@ -174,23 +187,23 @@ const Signup = ({ setIsAuthenticated }) => {
                     className="w-full flex items-center justify-between gap-4 px-5 py-4 gov-card-interactive text-left cursor-pointer group"
                   >
                     <div>
-                      <span className="font-display block text-[15px] font-bold text-[#0B2447] group-hover:text-[#194B8A] transition-colors">
+                      <span className="font-display block text-[15px] font-bold text-[#143627] group-hover:text-[#1B5E3A] transition-colors">
                         {portal.label}
                       </span>
-                      <span className="block text-xs text-slate-500 mt-0.5 leading-relaxed">
+                      <span className="block text-xs text-[#5A6B60] mt-0.5 leading-relaxed">
                         {portal.desc}
                       </span>
                     </div>
-                    <ArrowRightIcon className="w-4 h-4 text-slate-400 group-hover:text-[#194B8A] group-hover:translate-x-0.5 flex-shrink-0 transition-all" />
+                    <ArrowRightIcon className="w-4 h-4 text-[#8B978F] group-hover:text-[#1B5E3A] group-hover:translate-x-0.5 flex-shrink-0 transition-all" />
                   </button>
                 ))}
               </div>
 
-              <div className="mt-7 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+              <div className="mt-7 pt-5 border-t border-[#E3DED3] flex items-center justify-between text-xs text-[#4D5E53]">
                 <span>Already have an account?</span>
                 <Link
                   to="/login"
-                  className="font-display font-semibold text-[#194B8A] hover:underline"
+                  className="font-display font-semibold text-[#1B5E3A] hover:underline"
                 >
                   Sign in here
                 </Link>
@@ -208,20 +221,20 @@ const Signup = ({ setIsAuthenticated }) => {
                   setSelectedPortal(null);
                   setError("");
                 }}
-                className="font-display inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0B2447] mb-5 transition-colors cursor-pointer"
+                className="font-display inline-flex items-center gap-1.5 text-xs font-semibold text-[#5A6B60] hover:text-[#143627] mb-5 transition-colors cursor-pointer"
               >
                 <ArrowLeftIcon className="w-3.5 h-3.5" />
                 Back to portals
               </button>
 
-              <span className="font-mono inline-block text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EDF3FA] text-[#194B8A] border border-[#C7D8ED] mb-2.5">
+              <span className="font-mono inline-block text-[10.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EEF6F0] text-[#1B5E3A] border border-[#C3DEC9] mb-2.5">
                 {activePortal.label}
               </span>
 
-              <h2 className="font-editorial text-2xl sm:text-[28px] font-semibold text-[#0B2447] tracking-tight">
+              <h2 className="font-editorial text-2xl sm:text-[28px] font-semibold text-[#143627] tracking-tight">
                 {activePortal.heading}
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-1.5 text-sm text-[#4D5E53] leading-relaxed">
                 {activePortal.subtitle}
               </p>
 
@@ -346,11 +359,11 @@ const Signup = ({ setIsAuthenticated }) => {
               </form>
 
 
-              <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+              <div className="mt-6 pt-5 border-t border-[#E2E8E2] flex items-center justify-between text-xs text-[#4A5D52]">
                 <span>Already have an account?</span>
                 <Link
                   to="/login"
-                  className="font-display font-semibold text-[#194B8A] hover:underline"
+                  className="font-display font-semibold text-[#15803D] hover:underline"
                 >
                   Sign in here
                 </Link>

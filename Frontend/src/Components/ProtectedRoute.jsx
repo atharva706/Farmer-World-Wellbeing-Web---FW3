@@ -1,10 +1,33 @@
 import React from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
-const ProtectedRoute = () => {
-    const token = localStorage.getItem("token");
+const ProtectedRoute = ({ allowedRoles }) => {
+  const { isAuthenticated, user, loading } = useAuth();
+  const location = useLocation();
 
-    return token ? <Outlet /> : <Navigate to="/signup" replace />;
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF8F3] text-sm font-display text-[#4D5E53]">
+        Verifying session...
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user?.role)) {
+    return (
+      <Navigate
+        to={user?.role === "admin" ? "/admin/dashboard" : "/"}
+        replace
+      />
+    );
+  }
+
+  return <Outlet />;
 };
 
 export default ProtectedRoute;

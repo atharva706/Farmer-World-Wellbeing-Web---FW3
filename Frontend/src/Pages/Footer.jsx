@@ -10,15 +10,14 @@ const QUICK_LINKS = [
   { label: "Home", to: "/" },
   { label: "About FW3", to: "/about" },
   { label: "Official Directory", to: "/contact" },
-  { label: "Assistance Dashboard", to: "/assistance-dashboard" },
+  { label: "Tech Support Utility", to: "/tech-support" },
 ];
 
 const SERVICE_LINKS = [
   { label: "Soil Testing", to: "/soil-testing" },
   { label: "Government Assistance", to: "/gov-assistance" },
+  { label: "Assistance Dashboard", to: "/assistance-dashboard" },
   { label: "Market Committee", to: "/market-commitee" },
-  { label: "Deal Committee", to: "/deal-commitee" },
-  { label: "Tech Support", to: "/tech-support" },
 ];
 
 const HELPLINES = [
@@ -30,7 +29,7 @@ const HELPLINES = [
 
 function Footer() {
   return (
-    <footer className="gov-navy-mesh text-slate-300 border-t-4 border-[#194B8A]">
+    <footer className="gov-navy-mesh text-stone-200/90 border-t-4 border-[#B45309]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
           {/* Brand Column */}
@@ -39,37 +38,37 @@ function Footer() {
               <img
                 src={logo}
                 alt="FW3"
-                className="h-9 w-9 rounded-full object-cover ring-1 ring-white/25"
+                className="h-9 w-9 rounded-full object-cover ring-2 ring-[#C3DEC9]/35"
               />
               <div>
                 <span className="font-editorial font-bold text-[17px] text-white tracking-tight block leading-none">
                   FW3 Portal
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-stone-300/80">
                   Farmer World Wellbeing Web
                 </span>
               </div>
             </Link>
-            <p className="text-sm text-slate-300/85 leading-relaxed mb-4">
-              A rural civic-agricultural portal connecting farmers with soil diagnostics, government relief schemes, and fair village market committees.
+            <p className="text-sm text-stone-300/85 leading-relaxed mb-4">
+              A rural civic-agricultural commons connecting farmers with certified soil diagnostics, rapid government relief, and fair village market committees.
             </p>
-            <span className="font-mono inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-md font-medium bg-[#12325E]/90 text-slate-200 border border-[#244B7D]">
-              <ShieldCheckIcon className="w-4 h-4 text-[#8FB8ED]" />
+            <span className="font-mono inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-md font-medium bg-[#1D4B36] text-stone-100 border border-[#2C6B4E]">
+              <ShieldCheckIcon className="w-4 h-4 text-[#A7F3D0]" />
               Serving Rural India
             </span>
           </div>
 
           {/* Navigation */}
           <div>
-            <h4 className="gov-eyebrow text-slate-300 border-b border-[#1E3F6E] pb-2 mb-4">
-              Platform
+            <h4 className="gov-eyebrow text-[#FCD34D] border-b border-[#23523B] pb-2 mb-4">
+              Platform &amp; Utility
             </h4>
             <ul className="space-y-2.5">
               {QUICK_LINKS.map(({ label, to }) => (
                 <li key={label}>
                   <Link
                     to={to}
-                    className="text-sm text-slate-300 hover:text-white hover:underline underline-offset-4 transition-colors duration-150"
+                    className="text-sm text-stone-300 hover:text-white hover:underline underline-offset-4 transition-colors duration-150"
                   >
                     {label}
                   </Link>
@@ -80,7 +79,7 @@ function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="gov-eyebrow text-slate-300 border-b border-[#1E3F6E] pb-2 mb-4">
+            <h4 className="gov-eyebrow text-[#FCD34D] border-b border-[#23523B] pb-2 mb-4">
               Core Services
             </h4>
             <ul className="space-y-2.5">
@@ -88,7 +87,7 @@ function Footer() {
                 <li key={label}>
                   <Link
                     to={to}
-                    className="text-sm text-slate-300 hover:text-white hover:underline underline-offset-4 transition-colors duration-150"
+                    className="text-sm text-stone-300 hover:text-white hover:underline underline-offset-4 transition-colors duration-150"
                   >
                     {label}
                   </Link>
@@ -99,14 +98,14 @@ function Footer() {
 
           {/* Emergency Helplines */}
           <div>
-            <h4 className="gov-eyebrow text-slate-300 border-b border-[#1E3F6E] pb-2 mb-4">
+            <h4 className="gov-eyebrow text-[#FCD34D] border-b border-[#23523B] pb-2 mb-4">
               24/7 Emergency Helplines
             </h4>
             <ul className="space-y-2.5 text-sm">
               {HELPLINES.map(({ label, number }) => (
                 <li key={label} className="flex items-center justify-between gap-2">
-                  <span className="text-slate-300 flex items-center gap-1.5">
-                    <PhoneIcon className="w-3.5 h-3.5 text-[#8FB8ED] flex-shrink-0" />
+                  <span className="text-stone-300 flex items-center gap-1.5">
+                    <PhoneIcon className="w-3.5 h-3.5 text-[#FCD34D] flex-shrink-0" />
                     {label}
                   </span>
                   <span className="font-mono font-semibold text-white tabular-nums">
@@ -119,11 +118,11 @@ function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-[#1E3F6E] text-xs text-slate-400">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-[#23523B] text-xs text-stone-300/75">
           <p>
             &copy; {new Date().getFullYear()} Farmer World Wellbeing Web (FW3). All rights reserved.
           </p>
-          <p className="font-mono text-[11px] text-slate-400">
+          <p className="font-mono text-[11px] text-stone-300/75">
             Shendurjane Village Digital Initiative · Transparent &amp; Farmer-First
           </p>
         </div>
