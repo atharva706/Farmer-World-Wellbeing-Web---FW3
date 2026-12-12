@@ -3,6 +3,20 @@ import { User } from "../models/User.js";
 import { Admin } from '../models/Admin.js';
 import jwt from 'jsonwebtoken'
 
+const getAdminCookieOptions = (includeMaxAge = true) => {
+    const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
+    const options = {
+        httpOnly: true,
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax",
+        path: "/",
+    };
+    if (includeMaxAge) {
+        options.maxAge = 5 * 24 * 60 * 60 * 1000;
+    }
+    return options;
+};
+
 const signUp = async (req, res) => {
     try {
         const { name, email, password, location, landInAcres } = req.body;
@@ -183,12 +197,7 @@ const signupAdmin = async (req, res) => {
         );
 
         // Store JWT in HTTP-only cookie
-        res.cookie("adminToken", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: 5 * 24 * 60 * 60 * 1000
-        });
+        res.cookie("adminToken", token, getAdminCookieOptions(true));
 
         return res.status(201).json({
             success: true,
@@ -261,12 +270,7 @@ const loginAdmin = async (req, res) => {
         );
 
         // Store token in HTTP-only cookie
-        res.cookie("adminToken", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: 5 * 24 * 60 * 60 * 1000
-        });
+        res.cookie("adminToken", token, getAdminCookieOptions(true));
 
         return res.status(200).json({
             success: true,
@@ -291,12 +295,7 @@ const loginAdmin = async (req, res) => {
 
 const adminLogout = async (req, res) => {
     try {
-        res.clearCookie("adminToken", {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            path: "/"
-        });
+        res.clearCookie("adminToken", getAdminCookieOptions(false));
 
         return res.status(200).json({
             success: true,
