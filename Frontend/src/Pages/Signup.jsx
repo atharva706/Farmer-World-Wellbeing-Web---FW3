@@ -42,6 +42,7 @@ const INITIAL_FORM = {
   password: "",
   location: "",
   landInAcres: "",
+  inviteCode: "",
 };
 
 const Signup = () => {
@@ -86,6 +87,7 @@ const Signup = () => {
           email: formData.email.trim(),
           password: formData.password,
           officeDivision: formData.location.trim(),
+          inviteCode: formData.inviteCode.trim(),
         }
       : {
           name: formData.name.trim(),
@@ -334,6 +336,24 @@ const Signup = () => {
                       placeholder="Enter land area"
                       min="0"
                       step="any"
+                      required
+                      className="gov-input"
+                    />
+                  </div>
+                )}
+
+                {activePortal.id === "admin" && (
+                  <div>
+                    <label htmlFor="signup-invite" className="gov-label">
+                      Admin Invite Code
+                    </label>
+                    <input
+                      id="signup-invite"
+                      type="password"
+                      name="inviteCode"
+                      value={formData.inviteCode}
+                      onChange={handleChange}
+                      placeholder="Enter department invite code"
                       required
                       className="gov-input"
                     />

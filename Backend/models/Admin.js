@@ -16,11 +16,16 @@ const adminSchema = mongoose.Schema({
         type: String,
         required: true,
     },
+    role : {
+        type : String , 
+        default : "admin",
+        enum : ["admin"]
+    },
     officeDivision: {
         type: String,
         required: true,
         select: false
     }
-})
+}, {timestamps: true})
 
 export const Admin = mongoose.model("Admin" , adminSchema);

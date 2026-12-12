@@ -24,9 +24,10 @@ export async function sendRealSmsAlert(recipient, message) {
   }
 
   // Ensure proper phone number format (+91 for India)
-  const toPhoneNumber = recipient.phone.startsWith('+91')
-    ? recipient.phone
-    : `+91${9689722003}`;
+   const cleanedPhone = String(recipient.phone).trim().replace(/\s+/g, '');
+  const toPhoneNumber = cleanedPhone.startsWith('+')
+    ? cleanedPhone
+    : `+91${cleanedPhone.replace(/^0+/, '')}`;
 
   try {
     const result = await twilioClient.messages.create({

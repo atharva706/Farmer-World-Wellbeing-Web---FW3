@@ -7,7 +7,10 @@ const UserSchema = mongoose.Schema({
     },
     email: {
         type: String,
-        required: true
+        required: true,
+        lowercase : true , 
+        unique : true,
+        trim : true
     },
     password: {
         type: String,

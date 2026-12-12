@@ -1,4 +1,3 @@
-import express from 'express'
 import bcrypt from "bcrypt";
 import { User } from "../models/User.js";
 import { Admin } from '../models/Admin.js';
@@ -6,17 +5,25 @@ import jwt from 'jsonwebtoken'
 
 const signUp = async (req, res) => {
     try {
-        const { name, email, password, location, landInAcres, role } = req.body;
-        const userRole = role === "admin" ? "admin" : "farmer";
+        const { name, email, password, location, landInAcres } = req.body;
 
-        const oldUser = await User.findOne({ email });
-
-        if (oldUser) {
-            return res.status(404).json({ success: false, message: "User already exists , login to continue" })
+        if (
+            !name?.trim() ||
+            !email?.trim() ||
+            !password ||
+            !location?.trim() ||
+            landInAcres === undefined ||
+            landInAcres === null ||
+            String(landInAcres).trim() === ""
+        ) {
+            return res.status(400).json({ success: false, message: "All fields are required to signup" })
         }
 
-        if (!name || !email || !password || !location || (userRole === "farmer" && !landInAcres)) {
-            return res.status(400).json({ success: false, message: "All fields are required to signup" })
+        const normalizedEmail = email.trim().toLowerCase();
+        const oldUser = await User.findOne({ email: normalizedEmail });
+
+        if (oldUser) {
+            return res.status(409).json({ success: false, message: "User already exists , login to continue" })
         }
 
         if (password.length < 5) {
@@ -26,15 +33,17 @@ const signUp = async (req, res) => {
         const hashedPass = await bcrypt.hash(password, 12);
 
         let user = await User.create({
-            name,
-            email,
+            name: name.trim(),
+            email: normalizedEmail,
             password: hashedPass,
-            location,
-            landInAcres
+            location: location.trim(),
+            landInAcres,
+            role: "farmer"
         })
 
         const token = jwt.sign(
             {
+                id: user._id,
                 email: user.email,
                 role: user.role,
             },
@@ -44,22 +53,18 @@ const signUp = async (req, res) => {
             }
         )
 
-
         res.status(201).json({
             success: true,
             message: "User created successfully",
             user: {
+                id: user._id,
                 name: user.name,
                 email: user.email,
                 role: user.role
             }, token
         })
-
-        // await user.save()
-
-
     } catch (error) {
-        res.status(500).json({ message: error?.message })
+        return res.status(500).json({ success: false, message: error?.message || "Internal server error" })
     }
 }
 
@@ -67,7 +72,12 @@ const login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        const exists = await User.findOne({ email });
+        if (!email || !password) {
+            return res.status(400).json({ success: false, message: "Email and password are required" });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const exists = await User.findOne({ email: normalizedEmail });
 
         if (!exists) {
             return res.status(404).json({ success: false, message: "User not found , sign up to continue" })
@@ -81,6 +91,7 @@ const login = async (req, res) => {
 
         const token = jwt.sign(
             {
+                id: exists._id,
                 email: exists.email,
                 role: exists.role
             },
@@ -94,6 +105,7 @@ const login = async (req, res) => {
             success: true,
             message: "Login successful",
             user: {
+                id: exists._id,
                 name: exists.name,
                 email: exists.email,
                 role: exists.role
@@ -110,18 +122,28 @@ const login = async (req, res) => {
 
 const signupAdmin = async (req, res) => {
     try {
-        const { name, email, password, officeDivision } = req.body;
+        const { name, email, password, officeDivision, inviteCode } = req.body;
 
-          // Validate fields
-        if (!name || !email || !password || !officeDivision) {
+        // Validate fields
+        if (!name || !email || !password || !officeDivision || !inviteCode) {
             return res.status(400).json({
                 success: false,
                 message: "All fields are required"
             });
         }
 
+        if (!process.env.ADMIN_INVITE_CODE) {
+            return res.status(500).json({ success: false, message: "Admin invite code is not configured on server" });
+        }
+
+        if (String(inviteCode).trim() !== String(process.env.ADMIN_INVITE_CODE).trim()) {
+            return res.status(403).json({ success: false, message: "Invalid admin invite code" })
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+
         // Check whether admin already exists
-        const existingAdmin = await Admin.findOne({ email });
+        const existingAdmin = await Admin.findOne({ email: normalizedEmail });
 
         if (existingAdmin) {
             return res.status(409).json({
@@ -130,7 +152,7 @@ const signupAdmin = async (req, res) => {
             });
         }
 
-      
+
 
         if (password.length < 5) {
             return res.status(400).json({
@@ -144,10 +166,10 @@ const signupAdmin = async (req, res) => {
 
         // Create admin
         const admin = await Admin.create({
-            name,
-            email,
+            name: name.trim(),
+            email: normalizedEmail,
             password: hashedPass,
-            officeDivision
+            officeDivision: officeDivision.trim()
         });
 
         // Generate JWT
@@ -172,6 +194,7 @@ const signupAdmin = async (req, res) => {
             success: true,
             message: "Admin registered successfully",
             admin: {
+                id: admin._id,
                 name: admin.name,
                 email: admin.email,
                 role: "admin"
@@ -202,7 +225,8 @@ const loginAdmin = async (req, res) => {
         }
 
         // Find admin
-        const admin = await Admin.findOne({ email });
+        const normalizedEmail = email.trim().toLowerCase();
+        const admin = await Admin.findOne({ email: normalizedEmail });
 
         if (!admin) {
             return res.status(404).json({
@@ -248,6 +272,7 @@ const loginAdmin = async (req, res) => {
             success: true,
             message: "Admin login successful",
             admin: {
+                id: admin._id,
                 name: admin.name,
                 email: admin.email,
                 role: "admin"
@@ -268,7 +293,7 @@ const adminLogout = async (req, res) => {
     try {
         res.clearCookie("adminToken", {
             httpOnly: true,
-            secure: false, // true in production with HTTPS
+            secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             path: "/"
         });
@@ -307,6 +332,17 @@ const getAdminMe = async (req, res) => {
     }
 };
 
+const getUserMe = async (req, res) => {
+    try {
+        return res.status(200).json({ success: true, user: { id: req.user._id, name: req.user.name, email: req.user.email, role: req.user.role, location: req.user.location, landInAcres: req.user.landInAcres } });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+}
 
 
-export default { signUp, login, signupAdmin , loginAdmin , adminLogout, getAdminMe }
+
+export default { signUp, login, signupAdmin, loginAdmin, adminLogout, getAdminMe, getUserMe }

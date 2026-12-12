@@ -5,12 +5,14 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import connectDB from './config/db.js';
 
+
 connectDB();
 
 // Import Route Files (✅ ES Modules)
 //import committeeRoutes from './routes/committeeRoutes.js';
 //import serviceRoutes from './routes/serviceRoutes.js';
 import authRoute from './routes/authRoutes.js'
+import serviceRoute from './routes/serviceRoutes.js'
 
 const app = express();
 const PORT = process.env.PORT || 3002;
@@ -32,6 +34,7 @@ app.use(express.json());
 //app.use('/api', committeeRoutes);
 //app.use('/api', serviceRoutes);
 app.use('/api/auth' , authRoute)
+app.use('/api/services' , serviceRoute)
 
 // Health Check / Default Route
 app.get('/', (req, res) => {

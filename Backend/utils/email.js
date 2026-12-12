@@ -14,11 +14,17 @@ export async function sendEmailAlert(recipient, subject, html) {
     return { status: 'Email Skipped', role: recipient.role, warning: 'No email provided' };
   }
 
+  const plainText = String(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
   try {
     await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+      from: `"FW3 Farmer Wellbeing" <${process.env.EMAIL_USER}>`,
       to: recipient.email,
       subject,
+      text: plainText,
       html,
     });
     console.log(`[Email] ✅ Sent to ${recipient.role} (${recipient.email})`);

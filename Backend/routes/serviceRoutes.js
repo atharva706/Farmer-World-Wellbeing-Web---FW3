@@ -1,31 +1,11 @@
-// routes/serviceRoutes.js (FINAL FIX: Authentication Middleware Permanently Removed)
-
 import express from 'express';
-const router = express.Router(); 
+import test from '../controllers/soilTestController.js'
+import { verifyUser } from '../middleware/verifyUser.js';
 
-// Import the entire controller object
-import * as serviceController from '../controllers/serviceController.js'; 
 
-// 🚨 REMOVE the import for authentication middleware:
-// import { authenticateToken } from '../middlewares/auth.js'; 
+const router = express.Router();
 
-// NOTE: All routes are now UNPROTECTED.
-router.post(
-  '/book-appointment', 
-  // REMOVED: authenticateToken, 
-  serviceController.bookAppointment
-);
+router.post('/soilTestAppointment' , verifyUser,test.SoilTesting );
+router.get('/my-soil-test' , verifyUser , test.getMySoilTests)
 
-router.post(
-  '/emergency-trigger', 
-  // 🚨 CRITICAL FIX: REMOVE 'authenticateToken' from here 
-  serviceController.emergencyTrigger
-);
-
-router.post(
-  '/submit-tech-feedback', 
-  // REMOVED: authenticateToken, 
-  serviceController.submitTechFeedback
-);
-
-export default router;
+export default router
