@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # 🌾 FW3 — Farmer World Wellbeing Web
 
 A full-stack digital platform built for rural farming communities in India, centered around the village of **Shendurjane**. FW3 digitizes key agricultural and administrative services — from soil testing appointments to emergency disaster alerts — bringing government resources closer to farmers.
