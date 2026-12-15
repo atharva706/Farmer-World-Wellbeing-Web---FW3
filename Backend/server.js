@@ -14,7 +14,7 @@ app.set('trust proxy', 1);
 const allowedOrigins = (
   process.env.CORS_ORIGINS ||
   process.env.CLIENT_URL ||
-  'https://farmer-world-wellbeing-web-fw-3-w5l.vercel.app'
+  'http://localhost:5173/'
 )
   .split(',')
   .map((origin) => origin.trim().replace(/\/+$/, ''))

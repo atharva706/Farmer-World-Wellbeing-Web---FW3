@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react"
+import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import {
   CheckCircleIcon,
   XCircleIcon,
@@ -8,52 +9,76 @@ import {
   BuildingLibraryIcon,
   PhoneIcon,
 } from "@heroicons/react/24/outline";
-import Layout from "./Layout";
+import Layout from "./Layout"
+import { useAuth } from "../context/AuthContext"
 
-const DISASTER_TYPES = ["Flood", "Earthquake", "Tsunami", "Cyclone", "Drought", "Fire"];
 
-const SEVERITIES = [
-  { value: "Low", activeCls: "bg-[#F0FDF4] text-[#166534] border-[#166534] ring-1 ring-[#166534]" },
-  { value: "Medium", activeCls: "bg-[#FFFBEB] text-[#92400E] border-[#B45309] ring-1 ring-[#B45309]" },
-  { value: "High", activeCls: "bg-orange-50 text-orange-900 border-orange-600 ring-1 ring-orange-600" },
-  { value: "Critical", activeCls: "bg-[#FEF2F2] text-[#991B1B] border-[#991B1B] ring-1 ring-[#991B1B]" },
-];
+const BASE_URL = (import.meta.env.VITE_BACKEND_URI || "http://localhost:3002").replace(/\/+$/, "")
+
+const DISASTER_CATEGORIES = ["Natural", "Man-made"];
+
+const DISASTER_TYPES_BY_CATEGORY = {
+  Natural: ["Flood", "Earthquake", "Tsunami", "Cyclone", "Drought", "Fire"],
+  "Man-made": ["Fire", "Factory explosions", "Industrial accidents", "Chemical and gas leaks", "Other"]
+}
+
+
+const SEVERITIES = ["Low", "Medium", "High", "Critical"];
+
+const SEVERITY_ACTIVE_STYLES = {
+  Low: "bg-[#F0FDF4] text-[#166534] border-[#166534] ring-1 ring-[#166534]",
+  Medium: "bg-[#FFFBEB] text-[#92400E] border-[#B45309] ring-1 ring-[#B45309]",
+  High: "bg-orange-50 text-orange-900 border-orange-600 ring-1 ring-orange-600",
+  Critical: "bg-[#FEF2F2] text-[#991B1B] border-[#991B1B] ring-1 ring-[#991B1B]",
+};
+
 
 const GovAssistance = () => {
-  const navigate = useNavigate();
+  const { user, token } = useAuth();
+  const [loading, setLoading] = useState(false)
+  const [triggerResponse, setTriggerResponse] = useState(null)
 
+  const navigate = useNavigate();
+  const [farmerName, setFarmerName] = useState(user?.name || "");
+  const [contact, setContact] = useState("");
   const [village, setVillage] = useState("");
+  const [disasterCategory, setDisasterCategory] = useState("Natural");
   const [disasterType, setDisasterType] = useState("");
   const [severity, setSeverity] = useState("Medium");
-  const [triggerResponse, setTriggerResponse] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [description, setDescription] = useState("");
+  const [requestedAmount, setRequestedAmount] = useState("");
+  const [upiOrBankInfo, setUpiOrBankInfo] = useState("");
 
   const handleTrigger = async (e) => {
-    e.preventDefault();
-    if (!disasterType) {
-      setTriggerResponse({ success: false, message: "Please select a disaster type." });
-      return;
-    }
-    setLoading(true);
-    setTriggerResponse(null);
     try {
-      const res = await fetch(`${import.meta.env.VITE_BACKEND_URI}/emergency-trigger`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ village, disasterType, severity }),
-      });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`Server Error (${res.status}): ${errText}`);
-      }
-      const data = await res.json();
-      setTriggerResponse({ success: true, ...data });
+      e.preventDefault();
+     if (!token) {
+  throw new Error("Please log in with a farmer account to trigger an emergency.");
+}
+if (!disasterType) {
+  throw new Error("Please select a disaster type.");
+}
+
+      setLoading(true);
+      setTriggerResponse(null)
+
+      const res = await axios.post(`${BASE_URL}/api/services/emergency-trigger`, {
+        farmerName, contact, village, disasterCategory, disasterType, severity, description, requestedAmount: Number(requestedAmount), upiOrBankInfo
+
+      }, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+
+      setTriggerResponse({ success: true, ...res.data });
+
+      setVillage(""), setDisasterType(""), setDescription(""), setRequestedAmount(""), setUpiOrBankInfo("")
+
     } catch (err) {
-      setTriggerResponse({ success: false, message: err.message || "Something went wrong." });
+      setTriggerResponse({ success: false, message: err.response?.data?.message || err.message || "Failed to activate emergency protocol." })
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
     <Layout>
@@ -68,7 +93,7 @@ const GovAssistance = () => {
               Government Assistance
             </h1>
             <p className="text-base text-[#4A5D52] max-w-xl">
-              Activate verified disaster response protocols and connect directly with state relief authorities and welfare schemes.
+              Activate verified disaster response protocols for natural or man-made emergencies and request immediate primary financial relief.
             </p>
           </div>
           <button
@@ -82,7 +107,7 @@ const GovAssistance = () => {
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid lg:grid-cols-5 gap-8">
           {/* Emergency Form (3/5) */}
           <div className="lg:col-span-3">
@@ -103,6 +128,31 @@ const GovAssistance = () => {
 
               <div className="p-6 sm:p-7">
                 <form onSubmit={handleTrigger} className="space-y-5">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="gov-label">Farmer Name *</label>
+                      <input
+                        type="text"
+                        value={farmerName}
+                        onChange={(e) => setFarmerName(e.target.value)}
+                        placeholder="Full name"
+                        required
+                        className="gov-input"
+                      />
+                    </div>
+                    <div>
+                      <label className="gov-label">Contact Number *</label>
+                      <input
+                        type="tel"
+                        value={contact}
+                        onChange={(e) => setContact(e.target.value)}
+                        placeholder="e.g., 9876543210"
+                        required
+                        className="gov-input"
+                      />
+                    </div>
+                  </div>
+
                   <div>
                     <label className="gov-label">Affected Village *</label>
                     <input
@@ -116,20 +166,41 @@ const GovAssistance = () => {
                   </div>
 
                   <div>
-                    <label className="gov-label">Disaster Type *</label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                      {DISASTER_TYPES.map((d) => (
+                    <label className="gov-label">Disaster Category *</label>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {DISASTER_CATEGORIES.map((category) => (
                         <button
-                          key={d}
+                          key={category}
                           type="button"
-                          onClick={() => setDisasterType(d)}
-                          className={`py-2.5 px-3 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${
-                            disasterType === d
+                          onClick={() => {
+                            setDisasterCategory(category);
+                            setDisasterType("");
+                          }}
+                          className={`py-2.5 px-3 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${disasterCategory === category
                               ? "bg-[#991B1B] border-[#991B1B] text-white shadow-xs"
                               : "bg-[#F4F7F4] border-[#DCE4DC] text-[#374B40] hover:border-[#8CA396] hover:bg-white"
-                          }`}
+                            }`}
                         >
-                          {d}
+                          {category}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="gov-label">Disaster Type ({disasterCategory}) *</label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {DISASTER_TYPES_BY_CATEGORY[disasterCategory].map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setDisasterType(type)}
+                          className={`py-2.5 px-3 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${disasterType === type
+                              ? "bg-[#991B1B] border-[#991B1B] text-white shadow-xs"
+                              : "bg-[#F4F7F4] border-[#DCE4DC] text-[#374B40] hover:border-[#8CA396] hover:bg-white"
+                            }`}
+                        >
+                          {type}
                         </button>
                       ))}
                     </div>
@@ -138,20 +209,62 @@ const GovAssistance = () => {
                   <div>
                     <label className="gov-label">Severity Level *</label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                      {SEVERITIES.map(({ value, activeCls }) => (
+                      {SEVERITIES.map((level) => (
                         <button
-                          key={value}
+                          key={level}
                           type="button"
-                          onClick={() => setSeverity(value)}
-                          className={`py-2 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${
-                            severity === value
-                              ? activeCls
+                          onClick={() => setSeverity(level)}
+                          className={`py-2 rounded-lg border text-sm font-semibold transition-colors cursor-pointer ${severity === level
+                              ? SEVERITY_ACTIVE_STYLES[level]
                               : "bg-[#F4F7F4] border-[#DCE4DC] text-[#4A5D52] hover:border-[#8CA396] hover:bg-white"
-                          }`}
+                            }`}
                         >
-                          {value}
+                          {level}
                         </button>
                       ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="gov-label">Incident &amp; Damage Details *</label>
+                    <textarea
+                      rows={3}
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                      placeholder="Describe affected crops, livestock, equipment, or urgent immediate needs..."
+                      required
+                      className="gov-input"
+                    />
+                  </div>
+
+                  <div className="rounded-xl bg-[#FEF6E6]/70 border border-[#FDE68A] p-4 space-y-4">
+                    <p className="gov-eyebrow text-[#92400E]">
+                      Primary Emergency Money Help
+                    </p>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="gov-label">Requested Relief Amount (₹) *</label>
+                        <input
+                          type="number"
+                          min="3000"
+                          value={requestedAmount}
+                          onChange={(e) => setRequestedAmount(e.target.value)}
+                          placeholder="e.g., 15000"
+                          required
+                          className="gov-input"
+                        />
+                      </div>
+                      <div>
+                        <label className="gov-label">UPI ID or Bank Account + IFSC *</label>
+                        <input
+                          type="text"
+                          value={upiOrBankInfo}
+                          onChange={(e) => setUpiOrBankInfo(e.target.value)}
+                          placeholder="e.g., farmer@upi or SBI-1234 / SBIN0001"
+                          required
+                          className="gov-input"
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -191,11 +304,10 @@ const GovAssistance = () => {
 
                 {triggerResponse && (
                   <div
-                    className={`mt-5 rounded-md p-4 border flex gap-3 ${
-                      triggerResponse.success
+                    className={`mt-5 rounded-md p-4 border flex gap-3 ${triggerResponse.success
                         ? "bg-[#F0FDF4] border-[#BBF7D0] text-[#166534]"
                         : "bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]"
-                    }`}
+                      }`}
                   >
                     {triggerResponse.success ? (
                       <CheckCircleIcon className="h-5 w-5 text-[#166534] flex-shrink-0 mt-0.5" />
@@ -210,11 +322,11 @@ const GovAssistance = () => {
                       </p>
                       <p className="text-xs mt-0.5 opacity-90">
                         {triggerResponse.success
-                          ? `Alerts dispatched for ${triggerResponse.village || village} — ${
-                              triggerResponse.disasterType || disasterType
-                            } (${triggerResponse.severity || severity}). ${
-                              triggerResponse.message || ""
-                            }`
+                          ? `Ref #${triggerResponse.emergencyRequest?._id} logged for ${triggerResponse.emergencyRequest?.village || village
+                          } — ${triggerResponse.emergencyRequest?.disasterCategory || disasterCategory
+                          } / ${triggerResponse.emergencyRequest?.disasterType || disasterType
+                          } (${triggerResponse.emergencyRequest?.severity || severity}). Relief requested: ₹${triggerResponse.emergencyRequest?.requestedAmount || requestedAmount
+                          }.`
                           : triggerResponse.message}
                       </p>
                     </div>
@@ -233,9 +345,9 @@ const GovAssistance = () => {
               <ol className="space-y-3.5">
                 {[
                   "State Disaster Cell receives verified village alert",
-                  "Tehsildar receives registered farmer land & bank records",
+                  "Tehsildar receives registered farmer land & relief bank/UPI details",
                   "Police Patil and Talathi are notified via SMS & email",
-                  "District relief assessment and fund disbursal begins",
+                  "District primary financial relief assessment & disbursal begins",
                 ].map((text, i) => (
                   <li key={text} className="flex items-start gap-3">
                     <span className="font-mono w-6 h-6 rounded-full bg-[#ECFDF5] text-[#15803D] border border-[#A7F3D0] flex-shrink-0 flex items-center justify-center text-xs font-bold">
@@ -253,17 +365,17 @@ const GovAssistance = () => {
                   <BuildingLibraryIcon className="h-5 w-5" />
                 </div>
                 <h3 className="font-display font-bold text-base text-[#0F3D2E]">
-                  Assistance Dashboard
+                  Schemes &amp; Relief Tracker
                 </h3>
               </div>
               <p className="text-sm text-[#4A5D52] mb-4">
-                Browse active government schemes, file financial relief claims, and monitor application status.
+                Explore recent government schemes for farmers and track the status of your emergency relief requests.
               </p>
               <ul className="space-y-2 text-sm text-[#374B40] mb-5">
                 {[
-                  "Kisan Samman Nidhi",
-                  "Crop Insurance Subsidy",
-                  "Flood Relief Fund",
+                  "PM-KISAN Samman Nidhi",
+                  "PM Fasal Bima Yojana (PMFBY)",
+                  "SDRF / NDRF Crop Loss Relief",
                 ].map((s) => (
                   <li key={s} className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] flex-shrink-0" />
@@ -303,9 +415,9 @@ const GovAssistance = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </Layout>
-  );
-};
+  )
+}
 
-export default GovAssistance;
+export default GovAssistance
