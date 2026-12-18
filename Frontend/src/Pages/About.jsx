@@ -31,9 +31,9 @@ const PILLARS = [
   },
   {
     Icon: ChartBarSquareIcon,
-    title: "Market Committee (Hamibhav)",
+    title: "My Market (Mandi Rates & Buyers)",
     iconCls: "bg-[#FEF6E6] border-[#F6D79A] text-[#B45309]",
-    desc: "Elected Village Market Committees uphold transparent pricing and protect farmer profit margins.",
+    desc: "Compare crop prices in ₹ per quintal state-wise and district-wise, and contact local wholesalers directly.",
   },
 ];
 
@@ -49,9 +49,9 @@ const CHARTER_SECTIONS = [
     text: "During floods, earthquakes, cyclones, or droughts, FW3 promptly dispatches verified farmer and land records to the State Disaster Cell, Tehsildar, Talathi, and Police Patil—ensuring emergency relief measures reach affected families without bureaucratic delays.",
   },
   {
-    label: "03 · Market Democracy",
-    title: "Hamibhav Through Elected Committees",
-    text: "A defining pillar of FW3 is the Village Market Committee—a decentralized body of local village members elected directly on the platform and backed by Gram Panchayat funding. Its mandate is to guarantee 'Hamibhav' (fair profit pricing) for agricultural produce.",
+    label: "03 · Transparent Markets",
+    title: "Direct Crop Pricing & Verified Buyers",
+    text: "Through My Market, farmers can browse crops like Turmeric, Cotton, and Sugarcane across states and districts, compare rates in ₹ per quintal, and directly call verified local distributors and wholesalers without relying on opaque middlemen.",
   },
   {
     label: "04 · Community Adoption",
@@ -79,7 +79,7 @@ const About = () => {
       </section>
 
       {/* Four Core Features */}
-      <section className="py-12 border-b border-[#E3DED3]">
+      <section className="py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-7 pb-4 border-b border-[#E3DED3]">
             <p className="gov-eyebrow text-[#1B5E3A] mb-1">
@@ -156,7 +156,7 @@ const About = () => {
               {CHARTER_SECTIONS.map((sec) => (
                 <div
                   key={sec.label}
-                  className="rounded-xl bg-[#FAF8F3] border border-[#E3DED3] p-5"
+                  className="rounded-xl bg-slate-50/80 border border-slate-200 p-5"
                 >
                   <p className="gov-eyebrow text-[#B45309] mb-1.5">{sec.label}</p>
                   <h3 className="font-display font-bold text-base text-[#143627] mb-2">

@@ -93,7 +93,7 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#FAF8F3]">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
       {/* Left Brand Panel — Deep Forest Earth */}
       <section className="gov-navy-mesh border-b-4 lg:border-b-0 lg:border-r-4 border-[#B45309] flex items-center px-8 py-14 sm:px-14 lg:px-20">
         <div className="max-w-md">
@@ -120,7 +120,7 @@ const Login = () => {
           </h1>
           <p className="mt-5 text-[15px] sm:text-base text-stone-200/90 leading-relaxed">
             Sign in to book certified soil inspections, file welfare relief claims,
-            participate in Market Committee elections, and reach emergency authorities.
+            check live crop rates in My Market, and reach emergency authorities.
           </p>
 
           <div className="mt-8 pt-6 border-t border-[#23523B] flex items-center gap-2 text-xs font-medium text-stone-300">
@@ -149,7 +149,7 @@ const Login = () => {
           <div
             role="tablist"
             aria-label="Select portal"
-            className="mt-6 grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#F2EFE7] border border-[#E3DED3]"
+            className="mt-6 grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-slate-100 border border-[#E3DED3]"
           >
             {PORTAL_MODES.map((mode) => {
               const selected = portal === mode.id;

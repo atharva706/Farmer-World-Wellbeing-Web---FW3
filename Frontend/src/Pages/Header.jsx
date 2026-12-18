@@ -16,7 +16,7 @@ const SERVICE_LINKS = [
   { label: "Soil Testing", desc: "Book certified field analysis", to: "/soil-testing" },
   { label: "Gov Assistance", desc: "Emergency disaster protocols", to: "/gov-assistance" },
   { label: "Assistance Dashboard", desc: "Schemes & financial claims", to: "/assistance-dashboard" },
-  { label: "Market Committee", desc: "Elections & fair pricing", to: "/market-commitee" },
+  { label: "My Market", desc: "Crop prices & verified buyers", to: "/my-market" },
 ];
 
 const NAV_ITEMS = [
@@ -68,7 +68,7 @@ const AccountMenu = ({
 
     {isOpen && (
       <div className="absolute right-0 mt-2 w-64 sm:w-68 rounded-xl bg-white border border-[#E3DED3] shadow-xl z-50 overflow-hidden animate-fadeInUp">
-        <div className="px-4 py-3.5 bg-[#F7F5EE] border-b border-[#E3DED3] flex items-center gap-3">
+        <div className="px-4 py-3.5 bg-slate-50 border-b border-[#E3DED3] flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-[#1B5E3A] text-white font-display font-bold text-sm flex items-center justify-center flex-shrink-0">
             {initials}
           </div>
@@ -161,11 +161,11 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
   const navLinkCls = ({ isActive }) =>
     `font-display px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${isActive
       ? "text-[#1B5E3A] bg-[#EEF6F0]"
-      : "text-[#3B4B41] hover:text-[#143627] hover:bg-[#F7F5EE]"
+      : "text-[#3B4B41] hover:text-[#143627] hover:bg-slate-50"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E3DED3] shadow-[0_1px_3px_rgba(20,54,39,0.05)]">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#D5DDD7] shadow-[0_2px_12px_rgba(15,23,42,0.07)]">
       {/* Official Civic Utility Bar */}
       <div className="bg-[#143627] text-stone-100 border-b border-[#1B5E3A]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between text-[11px] sm:text-xs">
@@ -227,7 +227,7 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
                 aria-expanded={servicesOpen}
                 className={`font-display inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 cursor-pointer ${isServiceActive || servicesOpen
                     ? "text-[#1B5E3A] bg-[#EEF6F0]"
-                    : "text-[#3B4B41] hover:text-[#143627] hover:bg-[#F7F5EE]"
+                    : "text-[#3B4B41] hover:text-[#143627] hover:bg-slate-50"
                   }`}
               >
                 Services
@@ -251,7 +251,7 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
                       className={({ isActive }) =>
                         `block px-3.5 py-2 mx-1.5 rounded-lg transition-colors duration-150 ${isActive
                           ? "bg-[#EEF6F0] text-[#1B5E3A]"
-                          : "text-[#3B4B41] hover:bg-[#F7F5EE]"
+                          : "text-[#3B4B41] hover:bg-slate-50"
                         }`
                       }
                     >
@@ -312,7 +312,7 @@ const Header = ({ isAuthenticated, user, onLogout }) => {
             <div className="flex items-center gap-1.5 ml-1">
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-display text-sm font-semibold text-[#143627] hover:bg-[#F7F5EE] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-display text-sm font-semibold text-[#143627] hover:bg-slate-50 transition-colors"
               >
                 Sign In
               </Link>

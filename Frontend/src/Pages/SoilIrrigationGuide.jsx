@@ -89,7 +89,7 @@ const SoilIrrigationGuide = () => {
           {PH_RANGES.map((item) => (
             <div
               key={item.range}
-              className="rounded-lg border border-[#E3DED3] bg-[#FAF8F3] p-5 flex flex-col justify-between"
+              className="rounded-lg border border-slate-200 bg-slate-50/80 p-5 flex flex-col justify-between"
             >
               <div>
                 <span
@@ -149,7 +149,7 @@ const SoilIrrigationGuide = () => {
       </section>
 
       {/* Critical Watering & Moisture Conservation */}
-      <section className="gov-card p-6 sm:p-8 bg-[#F7F5EE]">
+      <section className="gov-card p-6 sm:p-8 bg-white">
         <p className="gov-eyebrow text-[#B45309] flex items-center gap-2 mb-2">
           <InformationCircleIcon className="w-4 h-4" />
           Scheduling & Conservation

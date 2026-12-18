@@ -99,7 +99,7 @@ const TechSupport = () => {
       </section>
 
       {/* Stats Strip */}
-      <section className="bg-[#F2EFE7] border-b border-[#E3DED3]">
+      <section className="bg-white pt-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
           {TEAM_STATS.map((stat, idx) => {
             const StatIcon = stat.Icon;

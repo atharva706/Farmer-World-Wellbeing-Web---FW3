@@ -15,6 +15,8 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import Layout from "./Layout";
+import farmarImg1 from "../assets/Images/farmarImg1.avif";
+import farnerImg2 from "../assets/Images/farnerImg2.jpg";
 
 const SERVICE_CARDS = [
   {
@@ -57,17 +59,17 @@ const SERVICE_CARDS = [
       "Discover eligible central and state agricultural schemes, file financial relief claims, and follow verification progress step by step.",
   },
   {
-    title: "Market Committee",
-    category: "At Harvest · Hamibhav",
-    link: "/market-commitee",
+    title: "My Market",
+    category: "At Harvest · Mandi Rates",
+    link: "/my-market",
     Icon: ChartBarSquareIcon,
     iconBg:
       "bg-[#FEF6E6] border-[#F6D79A] text-[#B45309] group-hover:bg-[#B45309] group-hover:border-[#B45309]",
     pillCls: "bg-[#FEF6E6] text-[#92400E] border-[#F6D79A]",
     linkCls: "text-[#B45309]",
-    outcome: "Village committee elections & transparent fair produce pricing",
+    outcome: "Crop, state & district mandi prices (₹/qtl) + buyer contacts",
     description:
-      "Vote for trusted local representatives in Panchayat-backed Market Committees that safeguard fair profit margins (Hamibhav) for crops.",
+      "Browse Turmeric, Cotton, Sugarcane, and crop prices state-wise and district-wise in ₹ per quintal, and contact verified distributors and wholesalers directly.",
   },
 ];
 
@@ -88,9 +90,9 @@ const QUICK_ACCESS_ITEMS = [
     to: "/assistance-dashboard",
   },
   {
-    label: "Market Committee Elections",
-    meta: "Hamibhav Governance · Voting Open",
-    to: "/market-commitee",
+    label: "My Market · Crop Prices & Buyers",
+    meta: "State & District Rates (₹/Qtl) · Live",
+    to: "/my-market",
   },
 ];
 
@@ -108,7 +110,7 @@ const CAUSE_PILLARS = [
   {
     step: "03 · At Harvest",
     title: "Fair Value Governed by the Village",
-    body: "Elected Village Market Committees uphold Hamibhav—protecting farmers from exploitative middlemen and keeping rural earnings inside the village.",
+    body: "My Market gives farmers transparent state and district mandi prices in ₹ per quintal alongside direct phone contacts for verified wholesalers and distributors.",
   },
 ];
 
@@ -168,7 +170,7 @@ function ServiceCard(props) {
         {description}
       </p>
 
-      <p className="text-xs font-medium text-[#3B4B41] bg-[#F7F5EE] border border-[#E3DED3] rounded-lg px-3 py-2 mb-4">
+      <p className="text-xs font-medium text-[#3B4B41] bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 mb-4">
         {outcome}
       </p>
 
@@ -186,7 +188,7 @@ function Home() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="gov-hero-surface border-b border-[#E3DED3]">
+      <section className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Left Mission Overview */}
@@ -206,7 +208,7 @@ function Home() {
               </h1>
 
               <p className="text-base sm:text-[17px] text-[#4D5E53] leading-relaxed mb-7 max-w-2xl">
-                FW3 connects rural farming families directly with certified soil scientists, rapid Tehsildar and Talathi disaster relief, government welfare claims, and farmer-elected market committees.
+                FW3 connects rural farming families directly with certified soil scientists, rapid Tehsildar and Talathi disaster relief, government welfare claims, and transparent My Market buyer directories.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
@@ -243,10 +245,10 @@ function Home() {
 
             {/* Right Field Visual & Village Operations Desk */}
             <div className="lg:col-span-5">
-              <div className="gov-card border-t-4 border-t-[#1B5E3A] bg-[#FAF8F3] overflow-hidden">
+              <div className="gov-card border-t-4 border-t-[#1B5E3A] bg-white overflow-hidden shadow-[0_16px_36px_-12px_rgba(20,54,39,0.18)]">
                 <div className="relative h-52 sm:h-56 overflow-hidden bg-[#143627]">
                   <img
-                    src="/farmarImg1.avif"
+                    src={farmarImg1}
                     alt="Farmer inspecting healthy green wheat crop in the field"
                     className="w-full h-full object-cover object-[72%_18%] scale-[1.02]"
                   />
@@ -303,9 +305,9 @@ function Home() {
       </section>
 
       {/* Metrics Strip */}
-      <section className="bg-[#F2EFE7] border-b border-[#E3DED3]">
+      <section className="bg-white py-4">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 md:divide-x divide-[#E3DED3]">
+          <div className="gov-card grid grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 md:divide-x divide-slate-200">
             {STATS.map(({ value, label, accent }) => (
               <div key={label} className="py-6 px-4 text-center">
                 <p className={`gov-stat-value text-2xl md:text-3xl font-extrabold ${accent}`}>
@@ -321,7 +323,7 @@ function Home() {
       </section>
 
       {/* Why FW3 Exists — Cause & Ground Reality */}
-      <section className="bg-white border-b border-[#E3DED3]">
+      <section className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="max-w-2xl mb-9">
             <p className="gov-eyebrow text-[#B45309] mb-1.5">
@@ -339,7 +341,7 @@ function Home() {
             {CAUSE_PILLARS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-xl bg-[#FAF8F3] border border-[#E3DED3] p-6"
+                className="gov-card p-6"
               >
                 <p className="gov-eyebrow text-[#1B5E3A] mb-2.5">{item.step}</p>
                 <h3 className="font-display font-bold text-base text-[#143627] mb-2">
@@ -378,7 +380,7 @@ function Home() {
       </section>
 
       {/* Village Accountability Chain */}
-      <section className="bg-[#F2EFE7] border-y border-[#E3DED3]">
+      <section className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
@@ -418,9 +420,9 @@ function Home() {
       <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14">
         <div className="gov-card overflow-hidden border-l-4 border-l-[#B45309] bg-white">
           <div className="grid lg:grid-cols-12">
-            <div className="lg:col-span-5 relative h-64 sm:h-72 lg:h-auto min-h-[260px] overflow-hidden bg-[#F2EFE7]">
+            <div className="lg:col-span-5 relative h-64 sm:h-72 lg:h-full min-h-[260px] overflow-hidden bg-white">
               <img
-                src="/farnerImg2.jpg"
+                src={farnerImg2}
                 alt="Farmer using a smartphone in his wheat field with a farm tool over his shoulder"
                 className="w-full h-full object-cover object-[50%_20%]"
               />
@@ -486,7 +488,7 @@ function Home() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/about"
-              className="font-display px-5 py-2.5 rounded-lg bg-white text-[#143627] font-semibold text-sm hover:bg-[#FAF8F3] transition-colors shadow-sm"
+              className="font-display px-5 py-2.5 rounded-lg bg-white text-[#143627] font-semibold text-sm hover:bg-slate-50 transition-colors shadow-sm"
             >
               Read Our Mission Charter
             </Link>

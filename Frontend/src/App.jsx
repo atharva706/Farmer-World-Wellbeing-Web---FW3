@@ -8,7 +8,7 @@ import Contact from "./Pages/Contact";
 import SoilTesting from "./Pages/SoilTesting";
 import GovAssistance from "./Pages/GovAssistance";
 import FarmerAssistanceDashboard from "./Pages/FarmerAssistanceDashboard";
-import MarketCommitee from "./Pages/MarketCommitee";
+import MyMarket from "./Pages/MyMarket";
 import TechSupport from "./Pages/TechSupport";
 
 import Signup from "./Pages/Signup";
@@ -51,7 +51,8 @@ const App = () => {
                         element={<FarmerAssistanceDashboard />}
                     />
 
-                    <Route path="/market-commitee" element={<MarketCommitee />} />
+                    <Route path="/my-market" element={<MyMarket />} />
+                    <Route path="/market-commitee" element={<Navigate to="/my-market" replace />} />
                     <Route path="/tech-support" element={<TechSupport />} />
                 </Route>
 

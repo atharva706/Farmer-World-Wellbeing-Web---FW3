@@ -84,7 +84,7 @@ const SeedFertilizerGuide = () => {
           {SEED_CHECKS.map((item) => (
             <div
               key={item.title}
-              className="rounded-lg border border-[#E3DED3] bg-[#FAF8F3] p-5"
+              className="rounded-lg border border-slate-200 bg-slate-50/80 p-5"
             >
               <h3 className="font-display text-sm font-bold text-[#143627] mb-1.5 flex items-center gap-2">
                 <CheckCircleIcon className="w-4 h-4 text-[#1B5E3A] flex-shrink-0" />

@@ -1,4 +1,3 @@
-import React from 'react'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -263,7 +262,7 @@ const FarmerAssistanceDashboard = () => {
                           {s.description}
                         </p>
 
-                        <div className="grid sm:grid-cols-2 gap-3 mt-4 p-3.5 rounded-lg bg-[#F7F5EE] border border-[#E3DED3] text-xs sm:text-sm">
+                        <div className="grid sm:grid-cols-2 gap-3 mt-4 p-3.5 rounded-lg bg-slate-50/80 border border-slate-200 text-xs sm:text-sm">
                           <div>
                             <p className="gov-eyebrow text-[#5A6D62] mb-0.5">Benefit</p>
                             <p className="font-bold text-[#15803D]">{s.benefitAmount}</p>

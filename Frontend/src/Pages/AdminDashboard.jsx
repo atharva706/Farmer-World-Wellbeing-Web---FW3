@@ -31,9 +31,9 @@ const ADMIN_MODULES = [
     icon: BeakerIcon,
   },
   {
-    title: "Market Committee Governance",
-    desc: "Monitor mandi committee elections, fair pricing records, and grievances.",
-    to: "/market-commitee",
+    title: "My Market Directory",
+    desc: "Monitor state & district crop rates (₹/quintal) and verified distributor/wholesaler listings.",
+    to: "/my-market",
     icon: UserGroupIcon,
   },
 ];
@@ -55,7 +55,7 @@ const AdminDashboard = () => {
             </h1>
             <p className="mt-2 text-sm sm:text-base text-[#4D5E53] max-w-2xl">
               Manage regional farmer welfare operations, soil diagnostic workflows,
-              and village market committee oversight from one workspace.
+              and My Market crop pricing across regions from one workspace.
             </p>
           </div>
 

@@ -264,7 +264,7 @@ const SoilTesting = () => {
                             ? "bg-[#1B5E3A] text-white"
                             : i === step
                               ? "bg-[#0F766E] text-white ring-4 ring-[#CCFBF1]"
-                              : "bg-[#F7F5EE] text-[#4D5E53] border border-[#E3DED3]"
+                              : "bg-slate-50 text-[#4D5E53] border border-[#E3DED3]"
                         }`}
                       >
                         {i < step ? <CheckIcon className="w-4 h-4" /> : i + 1}
@@ -326,7 +326,7 @@ const SoilTesting = () => {
                     </p>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4 text-sm rounded-lg bg-[#FAF8F3] border border-[#E3DED3] p-5 mb-5">
+                  <div className="grid sm:grid-cols-2 gap-4 text-sm rounded-lg bg-slate-50/80 border border-slate-200 p-5 mb-5">
                     {[
                       ["Farmer Name", confirmation.appointment?.farmerName],
                       ["Date", confirmation.displayDate],
@@ -548,7 +548,7 @@ const SoilTesting = () => {
                       {/* Step 2: Review & Confirm */}
                       {step === 2 && (
                         <div className="space-y-4">
-                          <div className="rounded-lg p-5 bg-[#FAF8F3] border border-[#E3DED3]">
+                          <div className="rounded-lg p-5 bg-slate-50/80 border border-slate-200">
                             <p className="text-xs font-bold uppercase tracking-wider text-[#4D5E53] mb-4">
                               Review Your Appointment
                             </p>

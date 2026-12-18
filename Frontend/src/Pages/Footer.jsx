@@ -17,7 +17,7 @@ const SERVICE_LINKS = [
   { label: "Soil Testing", to: "/soil-testing" },
   { label: "Government Assistance", to: "/gov-assistance" },
   { label: "Assistance Dashboard", to: "/assistance-dashboard" },
-  { label: "Market Committee", to: "/market-commitee" },
+  { label: "My Market", to: "/my-market" },
 ];
 
 const HELPLINES = [
@@ -50,7 +50,7 @@ function Footer() {
               </div>
             </Link>
             <p className="text-sm text-stone-300/85 leading-relaxed mb-4">
-              A rural civic-agricultural commons connecting farmers with certified soil diagnostics, rapid government relief, and fair village market committees.
+              A rural civic-agricultural commons connecting farmers with certified soil diagnostics, rapid government relief, and transparent My Market rates.
             </p>
             <span className="font-mono inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-md font-medium bg-[#1D4B36] text-stone-100 border border-[#2C6B4E]">
               <ShieldCheckIcon className="w-4 h-4 text-[#A7F3D0]" />
